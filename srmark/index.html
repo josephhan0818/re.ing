@@ -16,6 +16,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">  <link rel="stylesheet" href="sr-base.css">
+  <style>@keyframes sr-spin{to{transform:rotate(360deg)}}</style>
 </head>
 <body>
 
@@ -47,153 +48,12 @@
         <button class="filter-chip" data-filter="文具生活" data-i18n="srmark.filter.stationeryLifestyle">文具生活</button>
       </div>
 
-      <!-- Brand Cards -->
+      <!-- Brand Cards (rendered dynamically from Google Sheets) -->
       <div class="row g-4" id="brands-grid">
-
-        <div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="設計選品" data-aos="fade-up">
-          <div class="brand-card">
-            <div class="brand-card-img-wrap">
-              <img src="https://drive.google.com/thumbnail?id=1BWHGRITvx-hKpT3W2r5VJnUJiffi7xGx&sz=w1000" alt="CYD TERRA" class="brand-card-img" loading="lazy">
-            </div>
-            <div class="brand-card-body">
-              <div class="brand-card-category" data-i18n="srmark.brand.cydterra.category">Children's Living</div>
-              <div class="brand-card-name">CYD TERRA</div>
-              <a href="1-CYD-TERRA/" class="view-more-btn" data-i18n="common.viewDetails">View Details <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
+        <div class="col-12 text-center py-5" style="color:#aaa">
+          <div style="width:36px;height:36px;border:3px solid #eee;border-top-color:#1a1a1a;border-radius:50%;animation:sr-spin 0.75s linear infinite;margin:0 auto 1rem"></div>
+          <p style="font-size:.875rem;margin:0">Loading brands…</p>
         </div>
-
-        <div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="再生材料" data-aos="fade-up" data-aos-delay="50">
-          <div class="brand-card">
-            <div class="brand-card-img-wrap">
-              <img src="https://drive.google.com/thumbnail?id=1VTh6fQ-K6j5lPCsfUqT8Q6zVG1fyyRkC&sz=w1000" alt="EVOPURE+" class="brand-card-img" loading="lazy">
-            </div>
-            <div class="brand-card-body">
-              <div class="brand-card-category" data-i18n="srmark.brand.evopure.category">Sustainable Textile</div>
-              <div class="brand-card-name">EVOPURE+</div>
-              <a href="2-EVOPURE/" class="view-more-btn" data-i18n="common.viewDetails">View Details <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="再生材料" data-aos="fade-up" data-aos-delay="100">
-          <div class="brand-card">
-            <div class="brand-card-img-wrap">
-              <img src="https://drive.google.com/thumbnail?id=1-dOXhQO_QC3Xd5MM-EkBYnZeG7wV9u3y&sz=w1000" alt="ei studio" class="brand-card-img" loading="lazy">
-            </div>
-            <div class="brand-card-body">
-              <div class="brand-card-category" data-i18n="srmark.brand.eistudio.category">Recycled Plastic</div>
-              <div class="brand-card-name">ei studio</div>
-              <a href="3-EI-STUDIO/" class="view-more-btn" data-i18n="common.viewDetails">View Details <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="工藝創新" data-aos="fade-up" data-aos-delay="150">
-          <div class="brand-card">
-            <div class="brand-card-img-wrap">
-              <img src="https://drive.google.com/thumbnail?id=1zmPlomXad2v3VxfPdInFJnPVW05vAP7q&sz=w1000" alt="元泰竹藝社" class="brand-card-img" loading="lazy">
-            </div>
-            <div class="brand-card-body">
-              <div class="brand-card-category" data-i18n="srmark.brand.yuantai.category">Bamboo Products</div>
-              <div class="brand-card-name">元泰竹藝社 Yuantai</div>
-              <a href="4-YUANTAI/" class="view-more-btn" data-i18n="common.viewDetails">View Details <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="設計選品" data-aos="fade-up" data-aos-delay="200">
-          <div class="brand-card">
-            <div class="brand-card-img-wrap">
-              <img src="https://drive.google.com/thumbnail?id=1KWGqiDcjmYs7HeYwcKR5dIrnLxYMfaCR&sz=w1000" alt="賽先生科學工廠" class="brand-card-img" loading="lazy">
-            </div>
-            <div class="brand-card-body">
-              <div class="brand-card-category" data-i18n="srmark.brand.mrsci.category">Science &amp; Lifestyle</div>
-              <div class="brand-card-name">賽先生科學工廠</div>
-              <a href="5-MR-SCI/" class="view-more-btn" data-i18n="common.viewDetails">View Details <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="工藝創新" data-aos="fade-up" data-aos-delay="250">
-          <div class="brand-card">
-            <div class="brand-card-img-wrap">
-              <img src="https://drive.google.com/thumbnail?id=1fnbCHlzc6zyoEk6xVCjBDMSyDQwhbLGt&sz=w1000" alt="有義器 GUTS STUDIO" class="brand-card-img" loading="lazy">
-            </div>
-            <div class="brand-card-body">
-              <div class="brand-card-category" data-i18n="srmark.brand.guts.category">Ceramic &amp; Coffee</div>
-              <div class="brand-card-name">有義器 GUTS STUDIO</div>
-              <a href="6-GUTS-STUDIO/" class="view-more-btn" data-i18n="common.viewDetails">View Details <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="再生材料" data-aos="fade-up" data-aos-delay="300">
-          <div class="brand-card">
-            <div class="brand-card-img-wrap">
-              <img src="https://drive.google.com/thumbnail?id=1fu8za9qt7vSoVVp2eGyy3X6SGssJdNyW&sz=w1000" alt="ECOJOY" class="brand-card-img" loading="lazy">
-            </div>
-            <div class="brand-card-body">
-              <div class="brand-card-category" data-i18n="srmark.brand.ecojoy.category">Recycled Plastic</div>
-              <div class="brand-card-name">ECOJOY</div>
-              <a href="7-ECOJOY/" class="view-more-btn" data-i18n="common.viewDetails">View Details <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="工藝創新" data-aos="fade-up" data-aos-delay="350">
-          <div class="brand-card">
-            <div class="brand-card-img-wrap">
-              <img src="https://drive.google.com/thumbnail?id=1JSh9469-8TcrtswUQCt8lOnkcEpgiyrR&sz=w1000" alt="角琉瓃 JIAO" class="brand-card-img" loading="lazy">
-            </div>
-            <div class="brand-card-body">
-              <div class="brand-card-category" data-i18n="srmark.brand.jiao.category">Glass Craft</div>
-              <div class="brand-card-name">角琉璃 JIAO</div>
-              <a href="8-JIAO/" class="view-more-btn" data-i18n="common.viewDetails">View Details <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="再生材料" data-aos="fade-up" data-aos-delay="400">
-          <div class="brand-card">
-            <div class="brand-card-img-wrap">
-              <img src="https://drive.google.com/thumbnail?id=1lNf4a32YEWEf-X1HMMoUDBU06w1yr4pR&sz=w1000" alt="REWOOD" class="brand-card-img" loading="lazy">
-            </div>
-            <div class="brand-card-body">
-              <div class="brand-card-category" data-i18n="srmark.brand.rewood.category">Forest Circular Economy</div>
-              <div class="brand-card-name">REWOOD 森林循環</div>
-              <a href="9-REWOOD/" class="view-more-btn" data-i18n="common.viewDetails">View Details <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="永續包裝" data-aos="fade-up" data-aos-delay="450">
-          <div class="brand-card">
-            <div class="brand-card-img-wrap">
-              <img src="https://drive.google.com/thumbnail?id=1J9nMzczqJ0qBV6YhNthCuxbEyN66pmPF&sz=w1000" alt="HongJi Box Art" class="brand-card-img" loading="lazy">
-            </div>
-            <div class="brand-card-body">
-              <div class="brand-card-category" data-i18n="srmark.brand.hongji.category">Sustainable Packaging</div>
-              <div class="brand-card-name">HongJi Box Art 宏吉盒藝</div>
-              <a href="10-HONGJI/" class="view-more-btn" data-i18n="common.viewDetails">View Details <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="文具生活" data-aos="fade-up" data-aos-delay="500">
-          <div class="brand-card">
-            <div class="brand-card-img-wrap">
-              <img src="https://drive.google.com/thumbnail?id=1fvxSCFLbOUvvqmxTlAlAUiGZ8a8xnWpZ&sz=w1000"
-                   alt="Simbalion 雄獅文具" class="brand-card-img" loading="lazy">
-            </div>
-            <div class="brand-card-body">
-              <div class="brand-card-category" data-i18n="srmark.brand.simbalion.category">Eco Art &amp; Stationery</div>
-              <div class="brand-card-name">Simbalion 雄獅文具</div>
-              <a href="11-SIMBALION/" class="view-more-btn" data-i18n="common.viewDetails">View Details <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
       </div><!-- end brands-grid -->
     </div>
   </section>
@@ -356,30 +216,6 @@
       }
     };
 
-    // ── Filter overrides for brands from Google Sheets not yet in registry ─────
-    const FILTER_OVERRIDES = {
-      'hibang': '再生材料'
-    };
-
-    // ── Brand registry: maps EN brand name to folder / filter / image ──────────
-    const BRAND_REGISTRY = {
-      'CYD TERRA':      { folder:'1-CYD-TERRA',      filter:'設計選品', displayName:'CYD TERRA',              categoryKey:'srmark.brand.cydterra.category',      image:'https://drive.google.com/thumbnail?id=1BWHGRITvx-hKpT3W2r5VJnUJiffi7xGx&sz=w1000' },
-      'EVOPURE+':       { folder:'2-EVOPURE',         filter:'再生材料', displayName:'EVOPURE+',               categoryKey:'srmark.brand.evopure.category',       image:'https://drive.google.com/thumbnail?id=1VTh6fQ-K6j5lPCsfUqT8Q6zVG1fyyRkC&sz=w1000' },
-      'ei studio':      { folder:'3-EI-STUDIO',       filter:'再生材料', displayName:'ei studio',              categoryKey:'srmark.brand.eistudio.category',      image:'https://drive.google.com/thumbnail?id=1-dOXhQO_QC3Xd5MM-EkBYnZeG7wV9u3y&sz=w1000' },
-      'Yuantai':        { folder:'4-YUANTAI',         filter:'工藝創新', displayName:'元泰竹藝社 Yuantai',      categoryKey:'srmark.brand.yuantai.category',       image:'https://drive.google.com/thumbnail?id=1zmPlomXad2v3VxfPdInFJnPVW05vAP7q&sz=w1000' },
-      'Mr.Sci':         { folder:'5-MR-SCI',          filter:'設計選品', displayName:'賽先生科學工廠',           categoryKey:'srmark.brand.mrsci.category',         image:'https://drive.google.com/thumbnail?id=1KWGqiDcjmYs7HeYwcKR5dIrnLxYMfaCR&sz=w1000' },
-      'GUTS STUDIO':    { folder:'6-GUTS-STUDIO',     filter:'工藝創新', displayName:'有義器 GUTS STUDIO',     categoryKey:'srmark.brand.guts.category',          image:'https://drive.google.com/thumbnail?id=1fnbCHlzc6zyoEk6xVCjBDMSyDQwhbLGt&sz=w1000' },
-      'ECOJOY':         { folder:'7-ECOJOY',          filter:'再生材料', displayName:'ECOJOY',                 categoryKey:'srmark.brand.ecojoy.category',        image:'https://drive.google.com/thumbnail?id=1fu8za9qt7vSoVVp2eGyy3X6SGssJdNyW&sz=w1000' },
-      'JIAO':           { folder:'8-JIAO',            filter:'工藝創新', displayName:'角琉瓃 JIAO',             categoryKey:'srmark.brand.jiao.category',          image:'https://drive.google.com/thumbnail?id=1JSh9469-8TcrtswUQCt8lOnkcEpgiyrR&sz=w1000' },
-      'REWOOD':         { folder:'9-REWOOD',          filter:'再生材料', displayName:'REWOOD 森林循環',         categoryKey:'srmark.brand.rewood.category',        image:'https://drive.google.com/thumbnail?id=1lNf4a32YEWEf-X1HMMoUDBU06w1yr4pR&sz=w1000' },
-      'HongJi Box Art': { folder:'10-HONGJI',         filter:'永續包裝', displayName:'HongJi Box Art 宏吉盒藝', categoryKey:'srmark.brand.hongji.category',        image:'https://drive.google.com/thumbnail?id=1J9nMzczqJ0qBV6YhNthCuxbEyN66pmPF&sz=w1000' },
-      'Simbalion':      { folder:'11-SIMBALION',      filter:'文具生活', displayName:'Simbalion 雄獅文具',      categoryKey:'srmark.brand.simbalion.category',     image:'https://drive.google.com/thumbnail?id=1fvxSCFLbOUvvqmxTlAlAUiGZ8a8xnWpZ&sz=w1000' },
-      'Double Dribble': { folder:'12-DOUBLE-DRIBBLE', filter:'設計選品', displayName:'Double Dribble 二次運球', categoryKey:'srmark.brand.doubledribble.category', image:'https://drive.google.com/thumbnail?id=1P9tnLB60T3IKiEytEsbqS5Gb2IZadB73&sz=w1000' },
-      'Courage Grocery': { folder:'13-COURAGE-GROCERY', filter:'設計選品', displayName:'Courage Grocery 勇氣雜貨商行', categoryKey:'srmark.brand.couragegrocery.category', image:'https://drive.google.com/thumbnail?id=1D6DQwQQXDaTzkHdNq5h07rDeSoWlu9_8&sz=w1000' },
-      'Uffy':            { folder:'14-UFFY',                         filter:'設計選品', displayName:'Uffy 無非研製所',             categoryKey:'srmark.brand.uffy.category',           image:'https://drive.google.com/thumbnail?id=1dZBaHbeGYobBCKLrnDkgQ_5kMToRUkVU&sz=w1000' },
-      'Green Footprint': { folder:'15-GREEN-FOOTPRINT-INT-L-CO-LTD', filter:'再生材料', displayName:'Green Footprint 綠腳印',       categoryKey:'srmark.brand.greenfootprint.category', image:'https://drive.google.com/thumbnail?id=1ayARBa4JbGCiE565X3pa049wcL0Ch2RF&sz=w1000' }
-    };
-
     // ── Simple CSV parser (quoted fields, embedded newlines) ─────────────────
     function parseCSV(text) {
       const rows = []; let row = [], field = '', inQ = false;
@@ -405,56 +241,36 @@
         .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     }
 
-    // ── Match EN name to registry entry (partial segment match) ─────────────
-    function findInRegistry(enName) {
-      const base = (enName||'').split('/')[0].trim().toLowerCase();
-      for (const [key, cfg] of Object.entries(BRAND_REGISTRY)) {
-        if (base.includes(key.toLowerCase()) || key.toLowerCase().includes(base)) return cfg;
-      }
-      return null;
-    }
-
     let cachedRows = null;
     let activeFilter = 'all';
 
-    // ── Render brand grid (from Sheet rows, or registry fallback) ────────────
+    // ── Render brand grid from Sheet rows ────────────────────────────────────
+    // Col 26 = category (you fill this in the Sheet; blank → shown under All only)
     function renderBrandsGrid() {
       const grid = document.getElementById('brands-grid');
       if (!grid) return;
       const lang = document.documentElement.getAttribute('data-lang') || 'en';
       const t = translations[lang] || translations.en;
       const viewText = t['common.viewDetails'] || 'View Details';
+
+      if (!cachedRows) {
+        grid.innerHTML = '<div class="col-12 text-center py-5" style="color:#999">Unable to load brands. Please try again later.</div>';
+        return;
+      }
+
       let html = '', delay = 0;
-
-      const src = cachedRows
-        ? cachedRows.slice(1).filter(r => r[1] || r[2])
-        : Object.values(BRAND_REGISTRY).map(cfg => ({ _cfg: cfg }));
-
-      src.forEach(row => {
-        let cfg;
-        if (row._cfg) {
-          cfg = row._cfg;
-        } else {
-          cfg = findInRegistry(row[2] || '');
-          if (!cfg) {
-            // New brand not yet in registry — show card with Drive thumbnail
-            const m   = (row[9]||'').match(/[?&]id=([A-Za-z0-9_-]+)/) || (row[9]||'').match(/\/d\/([A-Za-z0-9_-]+)/);
-            const zh  = (row[1]||'').split('/')[0].trim();
-            const en  = (row[2]||'').split('/')[0].trim();
-            const nm  = (en + (zh && zh !== en ? ' ' + zh : '')).trim();
-            const th  = m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000` : '';
-            const slug = makeSlug(en || zh);
-            const linkEl = slug
-              ? `<a href="brand/?slug=${encodeURIComponent(slug)}" class="view-more-btn">${viewText} <i class="fas fa-arrow-right"></i></a>`
-              : `<span class="view-more-btn" style="color:#ccc;cursor:default;pointer-events:none;border-color:transparent">Coming Soon</span>`;
-            const overrideKey = Object.keys(FILTER_OVERRIDES).find(k => slug.includes(k) || k.includes(slug));
-            const filterVal = overrideKey ? FILTER_OVERRIDES[overrideKey] : 'new';
-            html += `<div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="${filterVal}" data-aos="fade-up" data-aos-delay="${delay}"><div class="brand-card"><div class="brand-card-img-wrap">${th ? `<img src="${th}" alt="${nm}" class="brand-card-img" loading="lazy">` : '<div style="width:100%;aspect-ratio:4/3;background:#f5f5f5"></div>'}</div><div class="brand-card-body"><div class="brand-card-category">SR MARK Brand</div><div class="brand-card-name">${nm}</div>${linkEl}</div></div></div>`;
-            delay = (delay + 50) % 550; return;
-          }
-        }
-        const catLabel = t[cfg.categoryKey] || cfg.categoryKey;
-        html += `<div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="${cfg.filter}" data-aos="fade-up" data-aos-delay="${delay}"><div class="brand-card"><div class="brand-card-img-wrap"><img src="${cfg.image}" alt="${cfg.displayName}" class="brand-card-img" loading="lazy"></div><div class="brand-card-body"><div class="brand-card-category" data-i18n="${cfg.categoryKey}">${catLabel}</div><div class="brand-card-name">${cfg.displayName}</div><a href="${cfg.folder}/" class="view-more-btn" data-i18n="common.viewDetails">${viewText} <i class="fas fa-arrow-right"></i></a></div></div></div>`;
+      cachedRows.slice(1).filter(r => r[1] || r[2]).forEach(row => {
+        const zh  = (row[1]||'').split('/')[0].trim();
+        const en  = (row[2]||'').split('/')[0].trim();
+        const nm  = (en + (zh && zh !== en ? ' ' + zh : '')).trim();
+        const slug = makeSlug(en || zh);
+        const m   = (row[9]||'').match(/[?&]id=([A-Za-z0-9_-]+)/) || (row[9]||'').match(/\/d\/([A-Za-z0-9_-]+)/);
+        const th  = m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000` : '';
+        const cat = (row[26] || '').trim(); // category column added by user in Sheet
+        const linkEl = slug
+          ? `<a href="brand/?slug=${encodeURIComponent(slug)}" class="view-more-btn">${viewText} <i class="fas fa-arrow-right"></i></a>`
+          : `<span class="view-more-btn" style="color:#ccc;cursor:default;pointer-events:none;border-color:transparent">Coming Soon</span>`;
+        html += `<div class="col-xl-3 col-lg-4 col-sm-6 brand-col" data-filter="${cat || 'all'}" data-aos="fade-up" data-aos-delay="${delay}"><div class="brand-card"><div class="brand-card-img-wrap">${th ? `<img src="${th}" alt="${nm}" class="brand-card-img" loading="lazy">` : '<div style="width:100%;aspect-ratio:4/3;background:#f5f5f5"></div>'}</div><div class="brand-card-body">${cat ? `<div class="brand-card-category">${cat}</div>` : ''}<div class="brand-card-name">${nm}</div>${linkEl}</div></div></div>`;
         delay = (delay + 50) % 550;
       });
 

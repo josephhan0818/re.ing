@@ -182,24 +182,6 @@
     }
   };
 
-  // ── Known registered brands (for "Other Brands" section) ─────────────────────
-  // Paths are relative to srmark/brand/
-  const REGISTRY = {
-    'CYD TERRA':       { folder:'../1-CYD-TERRA',       displayName:'CYD TERRA',                    image:'https://drive.google.com/thumbnail?id=1BWHGRITvx-hKpT3W2r5VJnUJiffi7xGx&sz=w1000' },
-    'EVOPURE+':        { folder:'../2-EVOPURE',          displayName:'EVOPURE+',                     image:'https://drive.google.com/thumbnail?id=1VTh6fQ-K6j5lPCsfUqT8Q6zVG1fyyRkC&sz=w1000' },
-    'ei studio':       { folder:'../3-EI-STUDIO',        displayName:'ei studio',                    image:'https://drive.google.com/thumbnail?id=1-dOXhQO_QC3Xd5MM-EkBYnZeG7wV9u3y&sz=w1000' },
-    'Yuantai':         { folder:'../4-YUANTAI',          displayName:'元泰竹藝社 Yuantai',            image:'https://drive.google.com/thumbnail?id=1zmPlomXad2v3VxfPdInFJnPVW05vAP7q&sz=w1000' },
-    'Mr.Sci':          { folder:'../5-MR-SCI',           displayName:'賽先生科學工廠',                image:'https://drive.google.com/thumbnail?id=1KWGqiDcjmYs7HeYwcKR5dIrnLxYMfaCR&sz=w1000' },
-    'GUTS STUDIO':     { folder:'../6-GUTS-STUDIO',      displayName:'有義器 GUTS STUDIO',           image:'https://drive.google.com/thumbnail?id=1fnbCHlzc6zyoEk6xVCjBDMSyDQwhbLGt&sz=w1000' },
-    'ECOJOY':          { folder:'../7-ECOJOY',           displayName:'ECOJOY',                       image:'https://drive.google.com/thumbnail?id=1fu8za9qt7vSoVVp2eGyy3X6SGssJdNyW&sz=w1000' },
-    'JIAO':            { folder:'../8-JIAO',             displayName:'角琉瓃 JIAO',                  image:'https://drive.google.com/thumbnail?id=1JSh9469-8TcrtswUQCt8lOnkcEpgiyrR&sz=w1000' },
-    'REWOOD':          { folder:'../9-REWOOD',           displayName:'REWOOD 森林循環',              image:'https://drive.google.com/thumbnail?id=1lNf4a32YEWEf-X1HMMoUDBU06w1yr4pR&sz=w1000' },
-    'HongJi Box Art':  { folder:'../10-HONGJI',          displayName:'HongJi Box Art 宏吉盒藝',     image:'https://drive.google.com/thumbnail?id=1J9nMzczqJ0qBV6YhNthCuxbEyN66pmPF&sz=w1000' },
-    'Simbalion':       { folder:'../11-SIMBALION',       displayName:'Simbalion 雄獅文具',           image:'https://drive.google.com/thumbnail?id=1fvxSCFLbOUvvqmxTlAlAUiGZ8a8xnWpZ&sz=w1000' },
-    'Double Dribble':  { folder:'../12-DOUBLE-DRIBBLE',  displayName:'Double Dribble 二次運球',      image:'https://drive.google.com/thumbnail?id=1P9tnLB60T3IKiEytEsbqS5Gb2IZadB73&sz=w1000' },
-    'Courage Grocery': { folder:'../13-COURAGE-GROCERY', displayName:'Courage Grocery 勇氣雜貨商行', image:'https://drive.google.com/thumbnail?id=1D6DQwQQXDaTzkHdNq5h07rDeSoWlu9_8&sz=w1000' }
-  };
-
   // ── Helpers ───────────────────────────────────────────────────────────────────
   function makeSlug(name) {
     return (name || '').split('/')[0].trim()
@@ -395,31 +377,45 @@
       </section>`;
   }
 
-  // ── Render related brands from registry ───────────────────────────────────────
+  // ── Render related brands from CSV rows ──────────────────────────────────────
+  let _allRows = [];
+
   function renderRelated(currentSlug, lang) {
     const container = document.getElementById('related-container');
     if (!container) return;
     const t = T[lang] || T.en;
-    const pool = Object.entries(REGISTRY).filter(([k]) => makeSlug(k) !== currentSlug);
+    // Build pool from all CSV rows, excluding current brand
+    let pool = _allRows.filter(r => {
+      const en = (r[2] || '').split('/')[0].trim();
+      const zh = (r[1] || '').split('/')[0].trim();
+      return makeSlug(en) !== currentSlug && makeSlug(zh) !== currentSlug;
+    });
     // Fisher-Yates shuffle, take 3
     for (let i = pool.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [pool[i], pool[j]] = [pool[j], pool[i]];
     }
-    container.innerHTML = pool.slice(0, 3).map(([, cfg], i) => `
+    container.innerHTML = pool.slice(0, 3).map((r, i) => {
+      const en = (r[2] || '').split('/')[0].trim();
+      const zh = (r[1] || '').split('/')[0].trim();
+      const displayName = (en || zh) + (zh && zh !== en ? (en ? ' ' + zh : '') : '');
+      const slug = makeSlug(en || zh);
+      const img = parseImageUrls(r[9], 'w400')[0] || '';
+      return `
       <div class="col-md-4" data-aos="fade-up" data-aos-delay="${i * 80}">
         <div class="brand-card">
           <div class="brand-card-img-wrap">
-            <img src="${cfg.image}" alt="${cfg.displayName}" class="brand-card-img" loading="lazy">
+            ${img ? `<img src="${img}" alt="${displayName}" class="brand-card-img" loading="lazy">` : '<div style="width:100%;aspect-ratio:4/3;background:#f5f5f5"></div>'}
           </div>
           <div class="brand-card-body">
-            <div class="brand-card-name">${cfg.displayName}</div>
-            <a href="${cfg.folder}/" class="view-more-btn">
+            <div class="brand-card-name">${displayName}</div>
+            <a href="?slug=${slug}" class="view-more-btn">
               ${t['common.viewDetails']} <i class="fas fa-arrow-right"></i>
             </a>
           </div>
         </div>
-      </div>`).join('');
+      </div>`;
+    }).join('');
     AOS.refresh();
   }
 
@@ -473,6 +469,7 @@
       const res = await fetch(CSV_URL);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const rows = parseCSV(await res.text()).slice(1); // drop header row
+      _allRows = rows;
 
       // Match by slug derived from EN name (col 2) or ZH name (col 1) as fallback
       const row = rows.find(r =>
