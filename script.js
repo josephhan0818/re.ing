@@ -5,7 +5,9 @@ AOS.init({
 });
 
 // Chart.js setup
-const ctx = document.getElementById('impactChart').getContext('2d');
+const impactCanvas = document.getElementById('impactChart');
+if (impactCanvas && window.Chart && window.ChartDataLabels) {
+const ctx = impactCanvas.getContext('2d');
 const impactChart = new Chart(ctx, {
   type: 'bar',
   data: {
@@ -60,6 +62,8 @@ const impactChart = new Chart(ctx, {
   plugins: [ChartDataLabels]
 });
 
+}
+
 // Form submission handling
 function showThankYou(event) {
   event.preventDefault();
@@ -109,31 +113,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
   });
 
-  // Keep banner video muted and synced with carousel playback
-  const heroCarousel = document.getElementById('heroBannerCarousel');
-  if (heroCarousel) {
-    const syncHeroVideos = (activeSlide = heroCarousel.querySelector('.carousel-item.active')) => {
-      heroCarousel.querySelectorAll('video').forEach(video => {
-        video.muted = true;
-        video.pause();
-      });
-
-      const activeVideo = activeSlide?.querySelector('video');
-      if (activeVideo) {
-        activeVideo.muted = true;
-        const playPromise = activeVideo.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => {});
-        }
-      }
-    };
-
-    syncHeroVideos();
-    heroCarousel.addEventListener('slid.bs.carousel', (event) => {
-      syncHeroVideos(event.relatedTarget);
-    });
-  }
-
   // Update Awards section title
   const awardsTitle = document.querySelector('#awards h2 span');
   if (awardsTitle) {
@@ -159,7 +138,7 @@ const designers = [
 ];
 
 const designersContainer = document.getElementById('designers');
-designers.forEach(designer => {
+if (designersContainer) designers.forEach(designer => {
   const card = document.createElement('div');
   card.classList.add('designer-card');
   card.innerHTML = `
@@ -172,4 +151,3 @@ designers.forEach(designer => {
   `;
   designersContainer.appendChild(card);
 });
-

@@ -1,0 +1,12 @@
+.series-intro-poster {
+    width: min(1120px, calc(100% - 32px));
+    margin: 24px auto 0;
+}
+.series-intro-poster:first-of-type img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+body > script[src*="navbar.js"] + .series-intro-poster {
+    margin-top: 104px;
+}

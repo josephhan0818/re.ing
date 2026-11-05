@@ -12,7 +12,7 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="re-ing: Promoting sustainable design and materials for a circular economy. Explore eco-friendly products and innovative solutions.">
+  <meta name="description" content="re-ing 整合永續材料、產品與包裝設計及生產協作。探索產品與循環設計案例，聯絡我們討論合作。">
   <meta name="keywords" content="sustainability, circular economy, eco-friendly materials, bamboo fiber, recycled plastics, sustainable design">
   <meta name="author" content="re-ing Team">
   <meta property="og:title" content="re-ing: Sustainable Design Solutions">
@@ -30,403 +30,148 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
-<body>
+<body class="home-page">
   <!-- Navigation -->
   <div id="navbar-placeholder"></div>
-  <script src="navbar.js"></script>
+  <script src="navbar.js?v=3"></script>
 
-  <header class="hero-banner">
-    <div id="heroBannerCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="6000" data-bs-pause="false">
-      <div class="carousel-inner">
-        <div class="carousel-item active">
-          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/banner-1.png" aria-label="re-ing banner video">
-            <source src="assets/images/Stools_popping_into_202604101810.mp4" type="video/mp4">
-          </video>
+  <header class="hero-banner editorial-hero" id="about-reing">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">re-ing / CIRCULAR DESIGN</span>
+        <h1 data-i18n="explore.headline">你以為的廢料，<br>下一個好設計。</h1>
+        <p data-i18n="home.description">我們整合永續材料、產品設計與生產，協助品牌打造產品與包裝。</p>
+        <div class="hero-actions">
+          <a class="hero-button" href="#product-design"><span data-i18n="explore.discover">探索材料的下一站</span><span aria-hidden="true">↗</span></a>
+          <a class="hero-text-link" href="#contact"><span data-i18n="nav.contact">聯絡我們</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-gallery">
+        <div class="gallery-heading"><span>MATERIAL → OBJECT</span><span>re-ing / SELECTED PRODUCTS</span></div>
+        <div id="heroWorks" class="carousel slide carousel-fade" role="region" aria-roledescription="carousel" aria-label="作品輪播 / Selected works" tabindex="0">
+<div class="carousel-inner"><div class="carousel-item active" role="group" aria-roledescription="slide" aria-label="1 / 8"><a class="work-link" href="#contact"><div class="work-image"><img src="assets/images/material-stories/trophy.webp" alt="海廢再生鯨魚獎盃" fetchpriority="high" width="1200" height="1000"><span class="work-open" aria-hidden="true">↗</span></div><div class="work-caption"><span><small><span data-i18n="explore.material.ocean.name">回收海廢</span> → <span data-i18n="explore.newObject">新的日常</span></small><strong data-i18n="services.productDesign.products.whaleTrophy.title">海廢再生鯨魚獎盃</strong></span><span class="work-index">01</span></div></a></div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="2 / 8"><a class="work-link" href="#contact"><div class="work-image"><img src="assets/images/material-stories/lulu.webp" alt="露露椅" loading="lazy" width="1200" height="1000"><span class="work-open" aria-hidden="true">↗</span></div><div class="work-caption"><span><small><span data-i18n="explore.material.toys.name">回收玩具</span> → <span data-i18n="explore.newObject">新的日常</span></small><strong data-i18n="services.productDesign.products.luluChair.title">露露椅</strong></span><span class="work-index">02</span></div></a></div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="3 / 8"><a class="work-link" href="#contact"><div class="work-image"><img src="assets/images/material-stories/plate.webp" alt="菱格盤" loading="lazy" width="1200" height="1000"><span class="work-open" aria-hidden="true">↗</span></div><div class="work-caption"><span><small><span data-i18n="explore.material.bamboo.name">竹纖維</span> → <span data-i18n="explore.newObject">新的日常</span></small><strong data-i18n="services.productDesign.products.bambooPlate.title">菱格盤</strong></span><span class="work-index">03</span></div></a></div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="4 / 8"><a class="work-link" href="#contact"><div class="work-image"><img src="assets/images/material-stories/cat-gift.webp" alt="鳳梨酥貓咪造型紙漿禮盒" loading="lazy" width="1200" height="1000"><span class="work-open" aria-hidden="true">↗</span></div><div class="work-caption"><span><small><span data-i18n="explore.material.pulp.name">回收紙漿</span> → <span data-i18n="explore.newObject">新的日常</span></small><strong data-i18n="services.productDesign.products.catBox.title">鳳梨酥貓咪造型紙漿禮盒</strong></span><span class="work-index">04</span></div></a></div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="5 / 8"><a class="work-link" href="#contact"><div class="work-image"><img src="assets/images/material-stories/rpet.webp" alt="rPET 再生包" loading="lazy" width="1200" height="1000"><span class="work-open" aria-hidden="true">↗</span></div><div class="work-caption"><span><small><span data-i18n="explore.material.pet.name">回收寶特瓶</span> → <span data-i18n="explore.newObject">新的日常</span></small><strong data-i18n="explore.rpetHandbag">rPET 再生包・手提款</strong></span><span class="work-index">05</span></div></a></div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="6 / 8"><a class="work-link" href="#contact"><div class="work-image"><img src="assets/images/material-stories/coral.webp" alt="珊瑚椅" loading="lazy" width="1200" height="1000"><span class="work-open" aria-hidden="true">↗</span></div><div class="work-caption"><span><small><span data-i18n="explore.material.toys.name">回收玩具</span> → <span data-i18n="explore.newObject">新的日常</span></small><strong data-i18n="services.productDesign.products.coralChair.title">珊瑚椅</strong></span><span class="work-index">06</span></div></a></div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="7 / 8"><a class="work-link" href="#contact"><div class="work-image"><img src="assets/images/material-stories/balance.webp" alt="搖芋片" loading="lazy" width="1200" height="1000"><span class="work-open" aria-hidden="true">↗</span></div><div class="work-caption"><span><small><span data-i18n="explore.material.toys.name">回收玩具</span> → <span data-i18n="explore.newObject">新的日常</span></small><strong data-i18n="explore.product.balance">搖芋片</strong></span><span class="work-index">07</span></div></a></div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="8 / 8"><a class="work-link" href="#contact"><div class="work-image"><img src="assets/images/material-stories/chainlove.webp" alt="串串樂" loading="lazy" width="1200" height="1000"><span class="work-open" aria-hidden="true">↗</span></div><div class="work-caption"><span><small><span data-i18n="explore.material.toys.name">回收玩具</span> → <span data-i18n="explore.newObject">新的日常</span></small><strong data-i18n="explore.product.chainlove">串串樂</strong></span><span class="work-index">08</span></div></a></div></div>          <div class="gallery-controls">
+<div class="carousel-indicators"><button type="button" data-bs-target="#heroWorks" data-bs-slide-to="0" aria-label="產品 1 / Product 1" class="active" aria-current="true"><span>01</span></button><button type="button" data-bs-target="#heroWorks" data-bs-slide-to="1" aria-label="產品 2 / Product 2"><span>02</span></button><button type="button" data-bs-target="#heroWorks" data-bs-slide-to="2" aria-label="產品 3 / Product 3"><span>03</span></button><button type="button" data-bs-target="#heroWorks" data-bs-slide-to="3" aria-label="產品 4 / Product 4"><span>04</span></button><button type="button" data-bs-target="#heroWorks" data-bs-slide-to="4" aria-label="產品 5 / Product 5"><span>05</span></button><button type="button" data-bs-target="#heroWorks" data-bs-slide-to="5" aria-label="產品 6 / Product 6"><span>06</span></button><button type="button" data-bs-target="#heroWorks" data-bs-slide-to="6" aria-label="產品 7 / Product 7"><span>07</span></button><button type="button" data-bs-target="#heroWorks" data-bs-slide-to="7" aria-label="產品 8 / Product 8"><span>08</span></button></div>
+            <div class="gallery-buttons">
+              <button type="button" data-bs-target="#heroWorks" data-bs-slide="prev" aria-label="上一件作品 / Previous work">←</button>
+              <button type="button" id="hero-playback" aria-label="暫停輪播 / Pause slideshow" aria-pressed="false">Ⅱ</button>
+              <button type="button" data-bs-target="#heroWorks" data-bs-slide="next" aria-label="下一件作品 / Next work">→</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-    <div class="container">
-      <h1 data-i18n="header.title">re-ing: Sustainable Design Solutions</h1>
-      <p data-i18n="header.subtitle">Innovating with eco-friendly materials for a better planet.</p>
-    </div>
+    <div class="hero-baseline"><span data-i18n="home.baseline">從材料出發，讓循環落地。</span><a href="#contact">joseph@ddoott.com ↗</a></div>
   </header>
 
-  <!-- Sustainability Cases Carousel -->
-  <section id="sustainability-cases-preview" class="cases-carousel-section">
-    <div class="container">
-      <h2 class="section-title" data-aos="fade-up"><span data-i18n="nav.sustainabilityCases">永續設計案例</span></h2>
-      <p class="section-content" data-aos="fade-up" data-aos-delay="100" data-i18n="page.sustainabilityCases.subheader">探索我們如何將廢棄物轉化為有價值的產品。</p>
-      <div class="cases-carousel-wrapper" data-aos="fade-up" data-aos-delay="200">
-        <button class="carousel-nav carousel-prev" aria-label="Previous">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <div class="cases-carousel-container">
-          <div class="cases-carousel">
-            <!-- Case Card 1 -->
-            <div class="case-card-item">
-              <div class="case-card">
-                <img src="assets/images/sea_package_1.jpg" alt="Ocean-Friendly Gift Box" loading="lazy">
-                <div class="case-card-content">
-                  <h3 data-i18n="oceanGiftBox.name">海廢再生禮盒</h3>
-                  <p data-i18n="oceanGiftBox.subtitle">以「海」為名，展開友善的祝福</p>
-                  <a href="sustainability-cases/ocean-gift-box/" class="case-btn" data-i18n="common.learnMore">了解更多</a>
-                </div>
-              </div>
-            </div>
-            <!-- Add more case cards here as they become available -->
-            <!-- Re:TWIST Card -->
-            <div class="case-card-item">
-              <div class="case-card">
-                <img src="assets/images/banner-1.png" alt="RE:TWIST 轉圈圈計畫" loading="lazy">
-                <div class="case-card-content">
-                  <h3 data-i18n="retwist.name">Re:TWIST 轉圈圈計畫</h3>
-                  <p data-i18n="retwist.subtitle">循環設計與轉動創新，探索回收材料的新可能。</p>
-                  <a href="retwist/" class="case-btn" data-i18n="common.learnMore">了解更多</a>
-                </div>
-              </div>
-            </div>
-            <!-- SR MARK Case Card -->
-            <div class="case-card-item">
-              <div class="case-card">
-                <img src="https://srmark.com/wp-content/uploads/2023/10/cropped-th.png" alt="SR MARK Sustainable and Recycle Platform" loading="lazy">
-                <div class="case-card-content">
-                  <h3 data-i18n="srPlatform.name">SR MARK Sustainable and Recycle Platform</h3>
-                  <p data-i18n="srPlatform.subtitle">SR Platform is an open product traceability disclosure platform. Our goal is to empower businesses committed to creating sustainable products by enabling consumers to visualize and appreciate the value of a circular economy.</p>
-                  <a href="https://srmark.com/en/" class="case-btn" data-i18n="common.learnMore" target="_blank" rel="noopener">了解更多</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <button class="carousel-nav carousel-next" aria-label="Next">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-      <div class="view-all-cases" data-aos="fade-up" data-aos-delay="300">
-        <a href="sustainability-cases/" class="btn-view-all" data-i18n="common.viewAll">查看全部案例</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="mission">
-    <h2 class="section-title" data-aos="fade-up"><span data-i18n="mission.title">Our Mission</span></h2>
-    <p class="section-content" data-aos="fade-up" data-aos-delay="100" data-i18n="mission.content">
-      At re-ing, we are committed to creating a sustainable future through innovative design and responsible material sourcing.
-    </p>
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="principle-card card-shadow">
-            <i class="fas fa-leaf"></i>
-            <h3 data-i18n="mission.principles.sustainableDesign.title">Sustainable Design</h3>
-            <p data-i18n="mission.principles.sustainableDesign.content">
-              We focus on sustainable design, using recyclable and plastic-free materials to minimize environmental impact and promote a circular economy.
-            </p>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-          <div class="principle-card card-shadow">
-            <i class="fas fa-industry"></i>
-            <h3 data-i18n="mission.principles.taiwaneseExpertise.title">Taiwanese Expertise</h3>
-            <p data-i18n="mission.principles.taiwaneseExpertise.content">
-              We partner with Taiwan’s leading material manufacturers, leveraging their extensive experience and patented technologies to deliver high-quality sustainable materials.
-            </p>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
-          <div class="principle-card card-shadow">
-            <i class="fas fa-globe"></i>
-            <h3 data-i18n="mission.principles.globalCollaboration.title">Global Collaboration</h3>
-            <p data-i18n="mission.principles.globalCollaboration.content">
-              We foster international collaboration, bringing sustainable products to global markets and advancing the principles of a circular economy.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="download-section" data-aos="fade-up" data-aos-delay="300">
-      <h4 data-i18n="mission.download.title">Download Our Introduction</h4>
-      <a href="https://raw.githubusercontent.com/josephhan0818/re.ing/main/DOT design 2501V.pdf" target="_blank">
-        <span data-i18n="services.download.button">Download PDF</span> <i class="fas fa-download ms-2"></i>
-      </a>
-    </div>
-  </section>
-
-  <section id="process">
-    <h2 class="section-title" data-aos="fade-up"><span data-i18n="process.title">Our Process</span></h2>
-    <div class="timeline">
-      <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
-        <div class="timeline-content card-shadow">
-          <i class="fas fa-search"></i>
-          <h3 data-i18n="process.steps.research.title">Step 1: Research & Sourcing</h3>
-          <p data-i18n="process.steps.research.content">
-            We research market needs and source sustainable materials from trusted Taiwanese manufacturers.
-          </p>
-        </div>
-      </div>
-      <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
-        <div class="timeline-content card-shadow">
-          <i class="fas fa-paint-brush"></i>
-          <h3 data-i18n="process.steps.design.title">Step 2: Design & Prototyping</h3>
-          <p data-i18n="process.steps.design.content">
-            We design innovative products using sustainable materials and create prototypes for testing.
-          </p>
-        </div>
-      </div>
-      <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
-        <div class="timeline-content card-shadow">
-          <i class="fas fa-truck"></i>
-          <h3 data-i18n="process.steps.production.title">Step 3: Production & Distribution</h3>
-          <p data-i18n="process.steps.production.content">
-            We collaborate with partners for production and distribute sustainable products globally.
-          </p>
-        </div>
+  <main>
+<section id="product-design" class="material-explorer"><div id="material-sourcing" class="section-heading"><div><span class="section-kicker">01 / MATERIAL → OBJECT</span><h2 data-i18n="explore.title">這些材料，後來變成了什麼？</h2></div><p data-i18n="explore.hint">選一種材料，看看它的新生活。</p></div><div class="material-filters" role="group" aria-label="材料分類 / Material categories"><button type="button" class="material-filter" data-material-filter="all" aria-pressed="true"><span>00</span><strong data-i18n="explore.all">全部材料</strong></button><button type="button" class="material-filter" data-material-filter="ocean" aria-controls="material-ocean" aria-pressed="false"><span>01</span><strong data-i18n="explore.material.ocean.name">回收海廢</strong></button><button type="button" class="material-filter" data-material-filter="toys" aria-controls="material-toys" aria-pressed="false"><span>02</span><strong data-i18n="explore.material.toys.name">回收玩具</strong></button><button type="button" class="material-filter" data-material-filter="bamboo" aria-controls="material-bamboo" aria-pressed="false"><span>03</span><strong data-i18n="explore.material.bamboo.name">竹纖維</strong></button><button type="button" class="material-filter" data-material-filter="pulp" aria-controls="material-pulp" aria-pressed="false"><span>04</span><strong data-i18n="explore.material.pulp.name">回收紙漿</strong></button><button type="button" class="material-filter" data-material-filter="pet" aria-controls="material-pet" aria-pressed="false"><span>05</span><strong data-i18n="explore.material.pet.name">回收寶特瓶</strong></button><button type="button" class="material-filter" data-material-filter="wood" aria-controls="material-wood" aria-pressed="false"><span>06</span><strong data-i18n="explore.material.wood.name">超木</strong></button><button type="button" class="material-filter" data-material-filter="pineapple" aria-controls="material-pineapple" aria-pressed="false"><span>07</span><strong data-i18n="explore.material.pineapple.name">鳳梨纖維</strong></button></div><p id="material-filter-status" class="visually-hidden" role="status" aria-live="polite"></p><div class="material-stories">
+  <article id="material-ocean" class="material-story" data-material="ocean" aria-labelledby="material-title-ocean"><div class="material-origin"><fieldset class="material-photo-picker">
+  <legend class="visually-hidden" data-i18n="explore.photoOptions">查看材料的兩種樣貌</legend>
+  <input class="visually-hidden origin-raw" type="radio" name="origin-ocean" id="origin-ocean-raw" checked>
+  <input class="visually-hidden origin-processed" type="radio" name="origin-ocean" id="origin-ocean-processed">
+  <div class="origin-switch"><label for="origin-ocean-raw" data-i18n="explore.origin">原始來源</label><label for="origin-ocean-processed" data-i18n="explore.processed">加工後材料</label></div>
+  <div class="origin-photo">
+    <figure class="origin-raw-frame"><img src="assets/images/material-origins/ocean.webp?v=2" alt="海面和岸邊髒污破損的廢棄保麗龍" loading="lazy"><figcaption data-i18n="explore.sourceIllustration">AI 示意圖</figcaption></figure>
+    <figure class="origin-processed-frame"><img src="assets/images/ocean-waste.jpg" alt="回收海廢・加工後材料" loading="lazy"><figcaption data-i18n="explore.processed">加工後材料</figcaption></figure>
+  </div>
+</fieldset><div class="origin-copy"><span class="material-role" data-i18n="explore.design">材料 × 設計</span><h3 id="material-title-ocean" data-i18n="explore.material.ocean.name">回收海廢</h3><p data-i18n="explore.material.ocean.intro">海廢不只被清理，也能重新成為有意義的物件。</p><a class="material-interest" href="#contact" data-i18n="explore.interestMaterial">我對材料有興趣</a></div></div><div class="material-results"><div class="transformation-heading"><span class="transformation-arrow" aria-hidden="true">↗</span><h3 data-i18n="explore.material.ocean.question">從海邊回收，變成手中的設計？</h3></div><p class="material-applications"><span data-i18n="explore.applications">應用</span> / <span data-i18n="explore.material.ocean.applications">獎盃、RE:TWIST</span></p><div class="material-product-grid">
+    <article id="product-whaleTrophy" class="material-product"><a class="material-product-photo" href="https://www.ddoott.com/pages/portfolio" target="_blank" rel="noopener" aria-labelledby="product-title-whaleTrophy"><img src="assets/images/material-stories/trophy.webp" alt="海廢再生鯨魚獎盃" loading="lazy" width="1000" height="1000"><span aria-hidden="true">↗</span></a><div class="material-product-caption"><h4 id="product-title-whaleTrophy" data-i18n="services.productDesign.products.whaleTrophy.title">海廢再生鯨魚獎盃</h4><a href="#contact" data-i18n="explore.interestProduct">我對產品有興趣</a></div></article>
+    <article id="product-retwist" class="material-product"><a class="material-product-photo" href="retwist/"  aria-labelledby="product-title-retwist"><img src="assets/images/lucky_all-1.jpg" alt="RE:TWIST 轉圈圈計畫" loading="lazy" width="1000" height="1000"><span aria-hidden="true">↗</span></a><div class="material-product-caption"><h4 id="product-title-retwist" data-i18n="retwist.name">RE:TWIST 轉圈圈計畫</h4><a href="#contact" data-i18n="explore.interestProduct">我對產品有興趣</a></div></article></div></div></article>
+  <article id="material-toys" class="material-story" data-material="toys" aria-labelledby="material-title-toys"><div class="material-origin"><fieldset class="material-photo-picker">
+  <legend class="visually-hidden" data-i18n="explore.photoOptions">查看材料的兩種樣貌</legend>
+  <input class="visually-hidden origin-raw" type="radio" name="origin-toys" id="origin-toys-raw" checked>
+  <input class="visually-hidden origin-processed" type="radio" name="origin-toys" id="origin-toys-processed">
+  <div class="origin-switch"><label for="origin-toys-raw" data-i18n="explore.origin">原始來源</label><label for="origin-toys-processed" data-i18n="explore.processed">加工後材料</label></div>
+  <div class="origin-photo">
+    <figure class="origin-raw-frame"><img src="assets/images/material-origins/toys.webp" alt="退役公園大型塑膠滑梯及遊具" loading="lazy"><figcaption data-i18n="explore.sourceIllustration">AI 示意圖</figcaption></figure>
+    <figure class="origin-processed-frame"><img src="assets/images/recycled-toys.jpg" alt="回收玩具・加工後材料" loading="lazy"><figcaption data-i18n="explore.processed">加工後材料</figcaption></figure>
+  </div>
+</fieldset><div class="origin-copy"><span class="material-role" data-i18n="explore.design">材料 × 設計</span><h3 id="material-title-toys" data-i18n="explore.material.toys.name">回收玩具</h3><p data-i18n="explore.material.toys.intro">把童年的色彩，留在椅子、遊具與日常生活裡。</p><a class="material-interest" href="#contact" data-i18n="explore.interestMaterial">我對材料有興趣</a></div></div><div class="material-results"><div class="transformation-heading"><span class="transformation-arrow" aria-hidden="true">↗</span><h3 data-i18n="explore.material.toys.question">玩具長大以後，會變成什麼？</h3></div><p class="material-applications"><span data-i18n="explore.applications">應用</span> / <span data-i18n="explore.material.toys.applications">露露椅、珊瑚椅、串串樂、搖芋片</span></p><div class="material-product-grid">
+    <article id="product-luluChair" class="material-product"><a class="material-product-photo" href="https://www.ddoott.com/products/re-ing-tabouret-cannel%C3%A9-l" target="_blank" rel="noopener" aria-labelledby="product-title-luluChair"><img src="assets/images/material-stories/lulu.webp" alt="露露椅" loading="lazy" width="1000" height="1000"><span aria-hidden="true">↗</span></a><div class="material-product-caption"><h4 id="product-title-luluChair" data-i18n="services.productDesign.products.luluChair.title">露露椅</h4><a href="#contact" data-i18n="explore.interestProduct">我對產品有興趣</a></div></article>
+    <article id="product-coralChair" class="material-product"><a class="material-product-photo" href="https://www.ddoott.com/products/coral-chair" target="_blank" rel="noopener" aria-labelledby="product-title-coralChair"><img src="assets/images/material-stories/coral.webp" alt="珊瑚椅" loading="lazy" width="1000" height="1000"><span aria-hidden="true">↗</span></a><div class="material-product-caption"><h4 id="product-title-coralChair" data-i18n="services.productDesign.products.coralChair.title">珊瑚椅</h4><a href="#contact" data-i18n="explore.interestProduct">我對產品有興趣</a></div></article>
+    <article id="product-chainlove" class="material-product"><a class="material-product-photo" href="https://www.ddoott.com/pages/portfolio" target="_blank" rel="noopener" aria-labelledby="product-title-chainlove"><img src="assets/images/material-stories/chainlove.webp" alt="串串樂" loading="lazy" width="1000" height="1000"><span aria-hidden="true">↗</span></a><div class="material-product-caption"><h4 id="product-title-chainlove" data-i18n="explore.product.chainlove">串串樂</h4><a href="#contact" data-i18n="explore.interestProduct">我對產品有興趣</a></div></article>
+    <article id="product-balance" class="material-product"><a class="material-product-photo" href="https://www.ddoott.com/products/re-ing-sustainable-balance-board" target="_blank" rel="noopener" aria-labelledby="product-title-balance"><img src="assets/images/material-stories/balance.webp" alt="搖芋片" loading="lazy" width="1000" height="1000"><span aria-hidden="true">↗</span></a><div class="material-product-caption"><h4 id="product-title-balance" data-i18n="explore.product.balance">搖芋片</h4><a href="#contact" data-i18n="explore.interestProduct">我對產品有興趣</a></div></article></div></div></article>
+  <article id="material-bamboo" class="material-story" data-material="bamboo" aria-labelledby="material-title-bamboo"><div class="material-origin"><fieldset class="material-photo-picker">
+  <legend class="visually-hidden" data-i18n="explore.photoOptions">查看材料的兩種樣貌</legend>
+  <input class="visually-hidden origin-raw" type="radio" name="origin-bamboo" id="origin-bamboo-raw" checked>
+  <input class="visually-hidden origin-processed" type="radio" name="origin-bamboo" id="origin-bamboo-processed">
+  <div class="origin-switch"><label for="origin-bamboo-raw" data-i18n="explore.origin">原始來源</label><label for="origin-bamboo-processed" data-i18n="explore.processed">加工後材料</label></div>
+  <div class="origin-photo">
+    <figure class="origin-raw-frame"><img src="assets/images/material-origins/bamboo.webp" alt="原始竹稈" loading="lazy"><figcaption data-i18n="explore.sourceExample">來源示意</figcaption></figure>
+    <figure class="origin-processed-frame"><img src="assets/images/bamboo-fiber.png" alt="竹纖維・加工後材料" loading="lazy"><figcaption data-i18n="explore.processed">加工後材料</figcaption></figure>
+  </div>
+</fieldset><div class="origin-copy"><span class="material-role" data-i18n="explore.design">材料 × 設計</span><h3 id="material-title-bamboo" data-i18n="explore.material.bamboo.name">竹纖維</h3><p data-i18n="explore.material.bamboo.intro">從植物纖維出發，設計每天都用得到的餐桌物件。</p><a class="material-interest" href="#contact" data-i18n="explore.interestMaterial">我對材料有興趣</a></div></div><div class="material-results"><div class="transformation-heading"><span class="transformation-arrow" aria-hidden="true">↗</span><h3 data-i18n="explore.material.bamboo.question">竹子，也能陪你吃一頓飯？</h3></div><p class="material-applications"><span data-i18n="explore.applications">應用</span> / <span data-i18n="explore.material.bamboo.applications">菱格盤、便當盒、餐具</span></p><div class="material-product-grid">
+    <article id="product-bambooPlate" class="material-product"><a class="material-product-photo" href="https://www.ddoott.com/products/re-ing-plate" target="_blank" rel="noopener" aria-labelledby="product-title-bambooPlate"><img src="assets/images/material-stories/plate.webp" alt="菱格盤" loading="lazy" width="1000" height="1000"><span aria-hidden="true">↗</span></a><div class="material-product-caption"><h4 id="product-title-bambooPlate" data-i18n="services.productDesign.products.bambooPlate.title">菱格盤</h4><a href="#contact" data-i18n="explore.interestProduct">我對產品有興趣</a></div></article>
+    <article id="product-lunchBox" class="material-product"><a class="material-product-photo" href="https://www.ddoott.com/products/re-ing-bamboo-fiber-lunchbox-l" target="_blank" rel="noopener" aria-labelledby="product-title-lunchBox"><img src="assets/images/material-stories/lunchbox.webp" alt="竹纖維便當盒" loading="lazy" width="1000" height="1000"><span aria-hidden="true">↗</span></a><div class="material-product-caption"><h4 id="product-title-lunchBox" data-i18n="services.productDesign.products.lunchBox.title">竹纖維便當盒</h4><a href="#contact" data-i18n="explore.interestProduct">我對產品有興趣</a></div></article></div></div></article>
+  <article id="material-pulp" class="material-story" data-material="pulp" aria-labelledby="material-title-pulp"><div class="material-origin"><fieldset class="material-photo-picker">
+  <legend class="visually-hidden" data-i18n="explore.photoOptions">查看材料的兩種樣貌</legend>
+  <input class="visually-hidden origin-raw" type="radio" name="origin-pulp" id="origin-pulp-raw" checked>
+  <input class="visually-hidden origin-processed" type="radio" name="origin-pulp" id="origin-pulp-processed">
+  <div class="origin-switch"><label for="origin-pulp-raw" data-i18n="explore.origin">原始來源</label><label for="origin-pulp-processed" data-i18n="explore.processed">加工後材料</label></div>
+  <div class="origin-photo">
+    <figure class="origin-raw-frame"><img src="assets/images/material-origins/pulp.webp" alt="待回收的紙箱" loading="lazy"><figcaption data-i18n="explore.sourceExample">來源示意</figcaption></figure>
+    <figure class="origin-processed-frame"><img src="assets/images/paper-pulp.png" alt="回收紙漿・加工後材料" loading="lazy"><figcaption data-i18n="explore.processed">加工後材料</figcaption></figure>
+  </div>
+</fieldset><div class="origin-copy"><span class="material-role" data-i18n="explore.design">材料 × 設計</span><h3 id="material-title-pulp" data-i18n="explore.material.pulp.name">回收紙漿</h3><p data-i18n="explore.material.pulp.intro">紙漿不只能做紙，還能塑成包裝、禮盒與紙扭蛋。</p><a class="material-interest" href="#contact" data-i18n="explore.interestMaterial">我對材料有興趣</a></div></div><div class="material-results"><div class="transformation-heading"><span class="transformation-arrow" aria-hidden="true">↗</span><h3 data-i18n="explore.material.pulp.question">一張舊紙，能有多少種新樣子？</h3></div><p class="material-applications"><span data-i18n="explore.applications">應用</span> / <span data-i18n="explore.material.pulp.applications">紙扭蛋、紙塑禮盒</span></p><div class="material-product-grid">
+    <article id="product-catBox" class="material-product"><a class="material-product-photo" href="https://www.ddoott.com/products/%E6%97%BA%E8%90%8A%E8%B2%93%E7%A6%AE%E7%9B%92%E9%B3%B3%E6%A2%A8%E9%85%A53%E5%85%A5" target="_blank" rel="noopener" aria-labelledby="product-title-catBox"><img src="assets/images/material-stories/cat-gift.webp" alt="鳳梨酥貓咪造型紙漿禮盒" loading="lazy" width="1000" height="1000"><span aria-hidden="true">↗</span></a><div class="material-product-caption"><h4 id="product-title-catBox" data-i18n="services.productDesign.products.catBox.title">鳳梨酥貓咪造型紙漿禮盒</h4><a href="#contact" data-i18n="explore.interestProduct">我對產品有興趣</a></div></article>
+    <article id="product-pulpGift" class="material-product"><a class="material-product-photo" href="https://www.ddoott.com/pages/eco-design" target="_blank" rel="noopener" aria-labelledby="product-title-pulpGift"><img src="assets/images/material-stories/pulp-gift.webp" alt="紙塑禮盒" loading="lazy" width="1000" height="1000"><span aria-hidden="true">↗</span></a><div class="material-product-caption"><h4 id="product-title-pulpGift" data-i18n="explore.product.pulpGift">紙塑禮盒</h4><a href="#contact" data-i18n="explore.interestProduct">我對產品有興趣</a></div></article></div></div></article>
+  <article id="material-pet" class="material-story" data-material="pet" aria-labelledby="material-title-pet"><div class="material-origin"><fieldset class="material-photo-picker">
+  <legend class="visually-hidden" data-i18n="explore.photoOptions">查看材料的兩種樣貌</legend>
+  <input class="visually-hidden origin-raw" type="radio" name="origin-pet" id="origin-pet-raw" checked>
+  <input class="visually-hidden origin-processed" type="radio" name="origin-pet" id="origin-pet-processed">
+  <div class="origin-switch"><label for="origin-pet-raw" data-i18n="explore.origin">原始來源</label><label for="origin-pet-processed" data-i18n="explore.processed">加工後材料</label></div>
+  <div class="origin-photo">
+    <figure class="origin-raw-frame"><img src="assets/images/material-origins/pet.webp" alt="待回收的塑膠飲料瓶" loading="lazy"><figcaption data-i18n="explore.sourceExample">來源示意</figcaption></figure>
+    <figure class="origin-processed-frame"><img src="assets/images/pet-yarn.jpg" alt="回收寶特瓶・加工後材料" loading="lazy"><figcaption data-i18n="explore.processed">加工後材料</figcaption></figure>
+  </div>
+</fieldset><div class="origin-copy"><span class="material-role" data-i18n="explore.design">材料 × 設計</span><h3 id="material-title-pet" data-i18n="explore.material.pet.name">回收寶特瓶</h3><p data-i18n="explore.material.pet.intro">回收寶特瓶化為再生纖維，成為隨身的 rPET 包。</p><a class="material-interest" href="#contact" data-i18n="explore.interestMaterial">我對材料有興趣</a></div></div><div class="material-results"><div class="transformation-heading"><span class="transformation-arrow" aria-hidden="true">↗</span><h3 data-i18n="explore.material.pet.question">寶特瓶，換個樣子繼續陪你出門？</h3></div><p class="material-applications"><span data-i18n="explore.applications">應用</span> / <span data-i18n="explore.material.pet.applications">rPET 包：手提款、脖圍款、圍巾款</span></p><div class="material-product-grid">
+    <article id="product-rpetBag" class="material-product"><a class="material-product-photo" href="https://www.ddoott.com/products/re-pet-bag-handbag" target="_blank" rel="noopener" aria-labelledby="product-title-rpetBag"><img src="assets/images/material-stories/rpet.webp" alt="rPET 再生包" loading="lazy" width="1000" height="1000"><span aria-hidden="true">↗</span></a><div class="material-product-caption"><h4 id="product-title-rpetBag" data-i18n="explore.rpetHandbag">rPET 再生包・手提款</h4><a href="#contact" data-i18n="explore.interestProduct">我對產品有興趣</a></div></article>
+    <article id="product-rpetNeckWarmer" class="material-product"><a class="material-product-photo" href="https://www.ddoott.com/products/re-bag-neck-warmer" target="_blank" rel="noopener" aria-labelledby="product-title-rpetNeckWarmer"><img src="assets/images/material-stories/re-bag-neck-warmer.webp" alt="rPET 再生包・脖圍款" loading="lazy" width="1000" height="1000"><span aria-hidden="true">↗</span></a><div class="material-product-caption"><h4 id="product-title-rpetNeckWarmer" data-i18n="explore.rpetNeckWarmer">rPET 再生包・脖圍款</h4><a href="#contact" data-i18n="explore.interestProduct">我對產品有興趣</a></div></article>
+    <article id="product-rpetScarf" class="material-product"><a class="material-product-photo" href="https://www.ddoott.com/products/re-bag-scarf" target="_blank" rel="noopener" aria-labelledby="product-title-rpetScarf"><img src="assets/images/material-stories/re-bag-scarf.webp" alt="rPET 再生包・圍巾款" loading="lazy" width="1000" height="1000"><span aria-hidden="true">↗</span></a><div class="material-product-caption"><h4 id="product-title-rpetScarf" data-i18n="explore.rpetScarf">rPET 再生包・圍巾款</h4><a href="#contact" data-i18n="explore.interestProduct">我對產品有興趣</a></div></article></div></div></article>
+  <article id="material-wood" class="material-story" data-material="wood" aria-labelledby="material-title-wood"><div class="material-origin"><fieldset class="material-photo-picker">
+  <legend class="visually-hidden" data-i18n="explore.photoOptions">查看材料的兩種樣貌</legend>
+  <input class="visually-hidden origin-raw" type="radio" name="origin-wood" id="origin-wood-raw" checked>
+  <input class="visually-hidden origin-processed" type="radio" name="origin-wood" id="origin-wood-processed">
+  <div class="origin-switch"><label for="origin-wood-raw" data-i18n="explore.origin">原始來源</label><label for="origin-wood-processed" data-i18n="explore.processed">加工後材料</label></div>
+  <div class="origin-photo">
+    <figure class="origin-raw-frame"><img src="assets/images/material-origins/wood.webp?v=2" alt="一般廢棄塑料，包括塑膠薄膜和包裝碎片" loading="lazy"><figcaption data-i18n="explore.sourceIllustration">AI 示意圖</figcaption></figure>
+    <figure class="origin-processed-frame"><img src="assets/images/super-wood.avif" alt="超木・加工後材料" loading="lazy"><figcaption data-i18n="explore.processed">加工後材料</figcaption></figure>
+  </div>
+</fieldset><div class="origin-copy"><span class="material-role" data-i18n="explore.agency">代理材料</span><h3 id="material-title-wood" data-i18n="explore.material.wood.name">超木</h3><p data-i18n="explore.material.wood.intro">代理超木材料，將一般廢棄塑料再利用於產品與空間。</p><a class="material-interest" href="#contact" data-i18n="explore.interestMaterial">我對材料有興趣</a></div></div><div class="material-results"><div class="transformation-heading"><span class="transformation-arrow" aria-hidden="true">↗</span><h3 data-i18n="explore.material.wood.question">回收塑膠，也能有木的可能？</h3></div><p class="material-applications"><span data-i18n="explore.applications">應用</span> / <span data-i18n="explore.material.wood.applications">回收塑膠木、產品與空間應用</span></p><div class="agency-applications"><span class="section-kicker">MATERIAL APPLICATIONS</span><p data-i18n="explore.material.wood.applications">回收塑膠木、產品與空間應用</p><a class="hero-button" href="#contact"><span data-i18n="explore.interestProduct">我對產品有興趣</span> ↗</a></div></div></article>
+  <article id="material-pineapple" class="material-story" data-material="pineapple" aria-labelledby="material-title-pineapple"><div class="material-origin"><fieldset class="material-photo-picker">
+  <legend class="visually-hidden" data-i18n="explore.photoOptions">查看材料的兩種樣貌</legend>
+  <input class="visually-hidden origin-raw" type="radio" name="origin-pineapple" id="origin-pineapple-raw" checked>
+  <input class="visually-hidden origin-processed" type="radio" name="origin-pineapple" id="origin-pineapple-processed">
+  <div class="origin-switch"><label for="origin-pineapple-raw" data-i18n="explore.origin">原始來源</label><label for="origin-pineapple-processed" data-i18n="explore.processed">加工後材料</label></div>
+  <div class="origin-photo">
+    <figure class="origin-raw-frame"><img src="assets/images/material-origins/pineapple.webp" alt="田間鳳梨植株的葉片" loading="lazy"><figcaption data-i18n="explore.sourceExample">來源示意</figcaption></figure>
+    <figure class="origin-processed-frame"><img src="assets/images/pineapple-fiber.png" alt="鳳梨纖維・加工後材料" loading="lazy"><figcaption data-i18n="explore.processed">加工後材料</figcaption></figure>
+  </div>
+</fieldset><div class="origin-copy"><span class="material-role" data-i18n="explore.agency">代理材料</span><h3 id="material-title-pineapple" data-i18n="explore.material.pineapple.name">鳳梨纖維</h3><p data-i18n="explore.material.pineapple.intro">代理鳳梨纖維材料，延伸到襪子、毛巾等生活織品。</p><a class="material-interest" href="#contact" data-i18n="explore.interestMaterial">我對材料有興趣</a></div></div><div class="material-results"><div class="transformation-heading"><span class="transformation-arrow" aria-hidden="true">↗</span><h3 data-i18n="explore.material.pineapple.question">鳳梨除了吃，還能穿在身上？</h3></div><p class="material-applications"><span data-i18n="explore.applications">應用</span> / <span data-i18n="explore.material.pineapple.applications">襪子、毛巾等織品</span></p><div class="agency-applications"><span class="section-kicker">MATERIAL APPLICATIONS</span><p data-i18n="explore.material.pineapple.applications">襪子、毛巾等織品</p><a class="hero-button" href="#contact"><span data-i18n="explore.interestProduct">我對產品有興趣</span> ↗</a></div></div></article></div><a class="explore-contact" href="#contact"><span data-i18n="explore.yourIdea">你的產品，適合哪一種材料？</span><span data-i18n="home.startProject">討論你的專案 ↗</span></a></section>  <section id="service-overview" class="service-overview" aria-labelledby="service-overview-title">
+    <div class="container" id="services"><span class="section-kicker">SERVICES / WHAT WE DO</span>
+      <h2 id="service-overview-title" data-i18n="home.serviceTitle">我們能為你做什麼</h2>
+      <div class="service-overview-grid">
+        <a href="#contact"><span class="service-number">01</span><h3 data-i18n="services.materialSourcing.title">永續材料整合</h3><p data-i18n="home.materials">尋找適合產品的再生與無塑材料，串接台灣材料供應夥伴。</p><span aria-hidden="true">↗</span></a>
+        <a href="#contact"><span class="service-number">02</span><h3 data-i18n="services.productDesign.title">永續產品設計</h3><p data-i18n="home.products">從產品、禮盒到包裝，整合設計、打樣與生產協作。</p><span aria-hidden="true">↗</span></a>
+        <a href="#contact"><span class="service-number">03</span><h3 data-i18n="home.collaboration">專案合作</h3><p data-i18n="home.projects">告訴我們你的需求，一起討論材料應用與設計方向。</p><span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
 
-  <section id="services">
-    <h2 class="section-title" data-aos="fade-up"><span data-i18n="services.title">Our Services</span></h2>
-    <div class="container">
-      <h3 class="sub-title" data-aos="fade-up" data-aos-delay="100" data-i18n="services.materialSourcing.title">Material Sourcing</h3>
-      <p class="section-content" data-aos="fade-up" data-aos-delay="200" data-i18n="services.materialSourcing.content">
-        We collaborate with multiple material manufacturers from Taiwan, known for their extensive manufacturing experience and patented technologies unavailable elsewhere. Below are the materials we offer. Feel free to contact us for further discussion.
-      </p>
-      <div class="row g-4">
-        <div class="col-md-4" data-aos="fade-up">
-          <div class="card card-shadow">
-            <img src="assets/images/ocean-waste.jpg" alt="Ocean Waste" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.materialSourcing.recycledPlastics.oceanWaste.title">Ocean Waste</h3>
-              <p data-i18n="services.materialSourcing.recycledPlastics.oceanWaste.content">
-                Transformed into modular blocks and packaging, protecting our seas.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="card card-shadow">
-            <img src="assets/images/pet-yarn.jpg" alt="PET Yarn" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.materialSourcing.recycledPlastics.petYarn.title">PET Yarn</h3>
-              <p data-i18n="services.materialSourcing.recycledPlastics.petYarn.content">
-                Recycled into durable fabrics for a waste-free future.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="card card-shadow">
-            <img src="assets/images/recycled-toys.jpg" alt="Recycled Toys" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.materialSourcing.recycledPlastics.recycledToys.title">Recycled Toys</h3>
-              <p data-i18n="services.materialSourcing.recycledPlastics.recycledToys.content">
-                Repurposed into furniture and play structures for kids.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up">
-          <div class="card card-shadow">
-            <img src="assets/images/super-wood.avif" alt="SuperWood™" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.materialSourcing.recycledPlastics.superWood.title">SuperWood™</h3>
-              <p data-i18n="services.materialSourcing.recycledPlastics.superWood.content">
-                Recycled wood-plastic composite for durable construction.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="card card-shadow">
-            <img src="assets/images/bamboo-fiber.png" alt="Bamboo Fiber" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.materialSourcing.plasticFree.bambooFiber.title">Bamboo Fiber</h3>
-              <p data-i18n="services.materialSourcing.plasticFree.bambooFiber.content">
-                Biodegradable and versatile for eco-friendly products.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="card card-shadow">
-            <img src="assets/images/paper-pulp.png" alt="Paper Pulp" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.materialSourcing.plasticFree.paperPulp.title">Paper Pulp</h3>
-              <p data-i18n="services.materialSourcing.plasticFree.paperPulp.content">
-                Blended with natural fibers for sustainable packaging.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up">
-          <div class="card card-shadow">
-            <img src="assets/images/pineapple-fiber.png" alt="Pineapple Fiber" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.materialSourcing.plasticFree.pineappleFiber.title">Pineapple Fiber</h3>
-              <p data-i18n="services.materialSourcing.plasticFree.pineappleFiber.content">
-                Lightweight and sustainable for textiles and composites.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <h4 class="sub-sub-title" data-aos="fade-up" data-aos-delay="200" data-i18n="services.productDesign.products.title">Our Products</h4>
-      <div class="row g-4">
-        <div class="col-md-4" data-aos="fade-up">
-          <div class="card card-shadow">
-            <img src="https://shoplineimg.com/5e68641477cb07001243f611/64393145e4f45f0017671238/800x.webp?source_format=jpg" alt="Tabouret Cannelé" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.productDesign.products.luluChair.title">re-ing Tabouret cannelé</h3>
-              <p data-i18n="services.productDesign.products.luluChair.content">Stackable chair made from 50% recycled materials, fully recyclable.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="card card-shadow">
-            <img src="https://shoplineimg.com/5e68641477cb07001243f611/65893f6b3c11e800118ab555/800x.webp?source_format=jpg" alt="Coral Chair" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.productDesign.products.coralChair.title">Coral Chair</h3>
-              <p data-i18n="services.productDesign.products.coralChair.content">Ocean-inspired chair made from recycled materials, blending form and function.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="card card-shadow">
-            <img src="https://shoplineimg.com/5e68641477cb07001243f611/67a97f88f5c949000f9c1086/800x.webp?source_format=jpg" alt="Bamboo Fiber Plate" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.productDesign.products.bambooPlate.title">Bamboo Fiber Plate</h3>
-              <p data-i18n="services.productDesign.products.bambooPlate.content">Eco-friendly plate with a diamond pattern, 100% plastic-free.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up">
-          <div class="card card-shadow">
-            <img src="https://shoplineimg.com/5e68641477cb07001243f611/6673f0665026c70010c55a69/800x.webp?source_format=jpg" alt="Bamboo Fiber Lunch Box" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.productDesign.products.lunchBox.title">Bamboo Fiber Lunch Box</h3>
-              <p data-i18n="services.productDesign.products.lunchBox.content">Microwave-safe lunch box made from bamboo fiber and starch.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="card card-shadow">
-            <img src="https://shoplineimg.com/5e68641477cb07001243f611/6768d76b85c031000df068d4/800x.webp?source_format=jpg" alt="Bamboo Fiber Coffee Cup" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.productDesign.products.coffeeCup.title">Bamboo Fiber Coffee Cup</h3>
-              <p data-i18n="services.productDesign.products.coffeeCup.content">Reusable and biodegradable cup for sustainable sipping.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="card card-shadow">
-            <img src="https://shoplineimg.com/5e68641477cb07001243f611/67af18393d3709000a529185/2160x.webp?source_format=jpg" alt="Modular Storage Cabinet" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.productDesign.products.storageCabinet.title">Modular Storage Cabinet</h3>
-              <p data-i18n="services.productDesign.products.storageCabinet.content">Versatile storage solution made from recycled materials.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up">
-          <div class="card card-shadow">
-            <img src="https://shoplineimg.com/5e68641477cb07001243f611/650ec41d92509a001afc70c1/800x.webp?source_format=jpg" alt="Paper Pulp Cat Box" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.productDesign.products.catBox.title">Paper Pulp Cat Box</h3>
-              <p data-i18n="services.productDesign.products.catBox.content">Eco-friendly cat box made from recycled paper pulp.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="card card-shadow">
-            <img src="https://shoplineimg.com/5e68641477cb07001243f611/67aebaf90ee07d000d3ea398/1080x.webp?source_format=jpg" alt="Ocean Waste Whale Trophy" loading="lazy">
-            <div class="card-content">
-              <h3 data-i18n="services.productDesign.products.whaleTrophy.title">Ocean Waste Whale Trophy</h3>
-              <p data-i18n="services.productDesign.products.whaleTrophy.content">Symbolic trophy crafted from ocean waste, promoting sustainability.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="download-section" data-aos="fade-up" data-aos-delay="300">
-      <h4 data-i18n="services.download.title">Download Our Introduction</h4>
-      <a href="https://raw.githubusercontent.com/josephhan0818/re.ing/main/DOT design 2501V.pdf" target="_blank">
-        <span data-i18n="services.download.button">Download PDF</span> <i class="fas fa-download ms-2"></i>
-      </a>
-    </div>
-  </section>
+<section id="sustainability-cases-preview" class="home-cases"><div class="section-heading"><div><span class="section-kicker">02 / PROJECTS</span><h2 data-i18n="nav.sustainabilityCases">永續設計案例</h2></div><a class="underlined-link" href="sustainability-cases/" data-i18n="common.viewAll">查看全部案例</a></div><div class="project-grid">
+<a class="project-tile" href="sustainability-cases/ocean-gift-box/"><div class="project-photo"><img src="assets/images/sea_package_1.jpg" alt="海廢再生禮盒" loading="lazy"></div><small>PACKAGING / MATERIALS</small><h3><span data-i18n="oceanGiftBox.name">海廢再生禮盒</span> ↗</h3><p data-i18n="home.caseOcean">整合材料與禮盒設計，將海洋議題帶進送禮體驗。</p></a>
+<a class="project-tile" href="retwist/"><div class="project-photo"><img src="assets/images/lucky_all-1.jpg" alt="RE:TWIST" loading="lazy"></div><small>CIRCULAR DESIGN / COLLABORATION</small><h3><span data-i18n="retwist.name">RE:TWIST</span> ↗</h3><p data-i18n="home.caseRetwist">以回收材料與設計師合作，重新思考扭蛋的可能。</p></a>
+</div></section>
+<section id="process" class="home-process"><div class="section-heading"><div><span class="section-kicker">03 / HOW WE WORK</span><h2 data-i18n="home.processTitle">從想法到成品</h2></div><a class="underlined-link" href="#contact" data-i18n="home.startProject">討論你的專案 ↗</a></div><div class="process-grid">
+<article><span>01</span><h3 data-i18n="home.briefTitle"></h3><p data-i18n="home.briefCopy"></p></article><article><span>02</span><h3 data-i18n="home.designTitle"></h3><p data-i18n="home.designCopy"></p></article><article><span>03</span><h3 data-i18n="home.productionTitle"></h3><p data-i18n="home.productionCopy"></p></article></div></section>
+<section id="mission" class="home-about"><span class="section-kicker">04 / ABOUT re-ing</span><div><h2 data-i18n="home.aboutTitle">設計，讓材料繼續前進。</h2><p data-i18n="home.aboutCopy">re-ing 連結台灣材料夥伴與設計，將再生與無塑材料應用在產品、包裝與合作專案中。</p><div class="about-links"><a class="underlined-link" href="https://raw.githubusercontent.com/josephhan0818/re.ing/main/DOT%20design%202501V.pdf" target="_blank" rel="noopener" data-i18n="contact.download.title">下載公司簡介</a><a class="underlined-link" href="srmark/">SR MARK ↗</a><a class="underlined-link" href="retwist/">RE:TWIST ↗</a></div></div></section>
+  <section id="contact" class="home-contact" tabindex="-1">
+<div class="contact-intro"><span class="section-kicker">05 / LET’S TALK</span><h2 data-i18n="home.talkTitle">一起做出下一個好設計。</h2><p data-i18n="home.talkCopy">告訴我們產品想法、材料需求或預計時程，從一封信開始。</p><a class="contact-email" href="mailto:joseph@ddoott.com">joseph@ddoott.com ↗</a><a class="whatsapp-link" href="https://wa.me/886918081860" target="_blank" rel="noopener">WhatsApp ↗</a></div>
 
-  <section id="why-choose-us">
-    <h2 class="section-title" data-aos="fade-up"><span data-i18n="whyChooseUs.title">Why Choose Us</span></h2>
     <div class="container">
-      <div class="row g-4">
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="reason-card card-shadow">
-            <i class="fas fa-lightbulb"></i>
-            <h3 data-i18n="whyChooseUs.reasons.innovation.title">Innovation-Driven</h3>
-            <p data-i18n="whyChooseUs.reasons.innovation.content">
-              We continuously innovate to develop sustainable products that meet market demands and push the boundaries of eco-design.
-            </p>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="reason-card card-shadow">
-            <i class="fas fa-leaf"></i>
-            <h3 data-i18n="whyChooseUs.reasons.ecoFriendly.title">Eco-Friendly</h3>
-            <p data-i18n="whyChooseUs.reasons.ecoFriendly.content">
-              All our products and materials are designed with environmental protection at the core, reducing carbon footprints.
-            </p>
-          </div>
-        </div>
-        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-          <div class="reason-card card-shadow">
-            <i class="fas fa-handshake"></i>
-            <h3 data-i18n="whyChooseUs.reasons.partnerships.title">Trusted Partnerships</h3>
-            <p data-i18n="whyChooseUs.reasons.partnerships.content">
-              We build long-term, trusted relationships with global partners, ensuring quality and efficiency in every project.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="our-clients">
-    <h2 class="section-title" data-aos="fade-up"><span data-i18n="ourClients.title">Our Clients</span></h2>
-    <div class="container">
-      <div class="client-logos" data-aos="fade-up" data-aos-delay="100">
-        <img src="https://cdn.iconscout.com/icon/free/png-256/free-unilever-logo-icon-download-in-svg-png-gif-file-formats--company-british-uk-logos-icons-2357829.png" alt="Uniweaver Logo" class="client-logo" loading="lazy">
-        <img src="https://www.toyota.com.tw/images/logo/logo-toyota@3x.png" alt="Toyota Logo" class="client-logo" loading="lazy">
-        <img src="https://bank.sinopac.com/sinopacbt/webevents/ec/mmatube/images/sinopac_logo_320.png" alt="SinoPac Bank Logo" class="client-logo" loading="lazy">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Feastogether_Corporation_logo.svg" alt="Eslite Group Logo" class="client-logo" loading="lazy">
-        <img src="https://www.carrefour.com.tw/wp-content/themes/carrefourtw/assets/img/logo/logo.svg" alt="Carrefour Logo" class="client-logo" loading="lazy">
-        <img src="https://logos-world.net/wp-content/uploads/2023/01/China-Airlines-Logo.png" alt="China Airlines Logo" class="client-logo" loading="lazy">
-        <img src="https://www.evaair.com/system/assets/images/logo-evaair-header.png" alt="EVA Air Logo" class="client-logo" loading="lazy">
-        <img src="https://tw.mitrade.com/cms_uploads/images/article/tw/2023-03-28/220px-Uni-President_Taiwan_logo.svg.png" alt="Uni-President Logo" class="client-logo" loading="lazy">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/66/Emblem_of_Taipei_City.svg" alt="Taipei City Government Logo" class="client-logo" loading="lazy">
-        <img src="https://www.sdgs-asia.com.tw/wp-content/uploads/2024/07/C-01%E6%A1%83%E5%9C%92%E5%B8%82%E6%94%BF%E5%BA%9C.png" alt="Taoyuan City Government Logo" class="client-logo" loading="lazy">
-        <img src="https://www.kpld.com.tw/upload/attachments/7258046728.png" alt="Kaoshiung Logo" class="client-logo" loading="lazy">
-        <img src="https://wwwacc.ntl.edu.tw/GIPDSD/xslGip/xslExport/16/mobile/images/h1.png" alt="Taiwan Library Logo" class="client-logo" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <section id="awards">
-    <h2 class="section-title" data-aos="fade-up"><span data-i18n="awards.title">Awards</span></h2>
-    <div class="container">
-      <div class="client-logos" data-aos="fade-up" data-aos-delay="100">
-        <img src="https://www.red-dot.org/frontend/images/red-dot-logo.31372310.png" alt="Red Dot Design Award Logo" class="client-logo" loading="lazy">
-        <img src="https://slimdesign.com/wp-content/uploads/2014/01/iF-Award.jpg" alt="iF Design Award Logo" class="client-logo" loading="lazy">
-        <img src="https://images.squarespace-cdn.com/content/v1/575e2092a3360c3866b59ee1/1547536194461-IB7VAUCZWJWCKTH0PJIM/gpda_2-1.png" alt="Good Design Award Logo" class="client-logo" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <h2 class="section-title" data-aos="fade-up"><span data-i18n="contact.title">Contact Us</span></h2>
-    <div class="container">
-      <div class="contact-section card-shadow" data-aos="fade-up">
+      <div class="contact-section" data-aos="fade-up">
         <div class="row g-4">
           <div class="col-md-6">
             <div class="contact-card">
@@ -452,193 +197,19 @@
           </div>
           <div class="col-md-6">
             <h3 data-i18n="replyForm.form.title">Leave a Message</h3>
-            <form action="https://formspree.io/f/xwplakrv" method="POST" onsubmit="showThankYou(event)">
+            <form action="https://formspree.io/f/xwplakrv" method="POST" onsubmit="submitContact(event)">
               <label for="email" data-i18n="replyForm.form.emailLabel">Your Email</label>
               <input type="email" id="email" name="email" placeholder="name@example.com" aria-label="Your Email Address" required data-i18n-placeholder="replyForm.form.emailPlaceholder">
               <label for="message" data-i18n="replyForm.form.messageLabel">Your Message</label>
               <textarea id="message" name="message" placeholder="Let us know how we can help you..." aria-label="Your Message" required data-i18n-placeholder="replyForm.form.messagePlaceholder"></textarea>
               <button type="submit" data-i18n="replyForm.form.submitButton">Send Message <i class="fas fa-paper-plane ms-2"></i></button>
-              <p id="thank-you" class="thank-you" data-i18n="replyForm.form.thankYou">Thanks for your message!</p>
-            </form>
+              <p id="thank-you" role="status" aria-live="polite" class="thank-you" data-i18n="replyForm.form.thankYou">Thanks for your message!</p>
+            <p id="form-error" role="alert" hidden data-i18n="home.formError">送出失敗，請稍後重試或直接寄信給我們。</p></form>
           </div>
         </div>
       </div>
     </div>
-    <div class="download-section" data-aos="fade-up" data-aos-delay="200">
-      <h4 data-i18n="contact.download.title">Download Our Introduction</h4>
-      <a href="https://raw.githubusercontent.com/josephhan0818/re.ing/main/DOT design 2501V.pdf" target="_blank">
-        <span data-i18n="services.download.button">Download PDF</span> <i class="fas fa-download ms-2"></i>
-        </a>
-    </div>
-  </section>
+</section>
 
-  <section id="newsletter" class="newsletter-section">
-    <h2 data-aos="fade-up" data-i18n="newsletter.title" style="color: #000000;">Stay Updated</h2>
-    <p data-aos="fade-up" data-aos-delay="100" data-i18n="newsletter.content">Subscribe to our newsletter for the latest updates on sustainable design and materials.</p>
-    <form class="newsletter-form" action="https://formspree.io/f/xwplakrv" method="POST" onsubmit="showNewsletterThankYou(event)" data-aos="fade-up" data-aos-delay="200">
-      <input type="email" name="email" placeholder="Enter your email" aria-label="Your Email Address for Newsletter" required data-i18n-placeholder="newsletter.emailPlaceholder">
-      <button type="submit" data-i18n="newsletter.subscribeButton">Subscribe <i class="fas fa-envelope ms-2"></i></button>
-      <p id="newsletter-thank-you" class="thank-you" data-i18n="newsletter.thankYou">Thank you for subscribing!</p>
-    </form>
-  </section>
-
-  <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-nav">
-                <a href="#mission" data-i18n="nav.mission">Our Mission</a>
-                <a href="#process" data-i18n="nav.process">Our Process</a>
-                <a href="#services" data-i18n="nav.services">Our Services</a>
-                <a href="retwist" data-i18n="nav.retwist">RE:TWIST Project</a>
-                <a href="#contact" data-i18n="nav.contact">Contact Us</a>
-            </div>
-
-            <div class="social-links">
-                <a href="https://www.linkedin.com/company/ddoott" target="_blank" title="LinkedIn">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="https://www.instagram.com/taiwan_dotdesign" target="_blank" title="Instagram">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <a href="https://www.facebook.com/super.dotdesign" target="_blank" title="Facebook">
-                    <i class="fab fa-facebook"></i>
-                </a>
-            </div>
-
-            <p data-i18n="footer.copyright">© 2025 re-ing. All rights reserved.</p>
-        </div>
-    </footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="translations.js"></script>
-  <script src="figures.js"></script>
-  <script src="script.js"></script>
-  <script>
-    // Initialize AOS
-    AOS.init();
-
-    // Fix mobile viewport height
-    function setVH() {
-      let vh = window.innerHeight * 0.01;
-      document.documentElement.style.setProperty('--vh', `${vh}px`);
-    }
-    
-    setVH();
-    window.addEventListener('resize', setVH);
-
-    // Update language display in the navbar
-    function updateCurrentLang(lang) {
-        const currentLangSpan = document.querySelector('.current-lang');
-        if (currentLangSpan) {
-            const langCodes = {
-                'en': 'EN',
-                'zh': '中',
-                'ja': '日',
-                'nl': 'NL'
-            };
-            currentLangSpan.textContent = langCodes[lang] || 'EN';
-        }
-    }
-
-    // Language switch function
-    function switchLanguage(lang) {
-      if (typeof setLanguage === 'function') {
-        setLanguage(lang);
-        localStorage.setItem('language', lang);
-        updateCurrentLang(lang);
-      }
-    }
-
-    // Initialize language on page load
-    document.addEventListener('DOMContentLoaded', () => {
-      const savedLang = localStorage.getItem('language') || 'en';
-      if (typeof setLanguage === 'function') {
-        setLanguage(savedLang);
-        updateCurrentLang(savedLang);
-      }
-    });
-
-    // Show thank you message for contact form
-    function showThankYou(event) {
-      event.preventDefault();
-      const form = event.target;
-      const thankYouMessage = document.getElementById('thank-you');
-      form.style.display = 'none';
-      thankYouMessage.classList.add('visible');
-      setTimeout(() => {
-        form.submit();
-      }, 1500);
-    }
-
-    // Show thank you message for newsletter form
-    function showNewsletterThankYou(event) {
-      event.preventDefault();
-      const form = event.target;
-      const thankYouMessage = document.getElementById('newsletter-thank-you');
-      form.style.display = 'none';
-      thankYouMessage.classList.add('visible');
-      setTimeout(() => {
-        form.submit();
-      }, 1500);
-    }
-
-    // Carousel functionality for sustainability cases
-    const carousel = document.querySelector('.cases-carousel');
-    const prevBtn = document.querySelector('.carousel-prev');
-    const nextBtn = document.querySelector('.carousel-next');
-    
-    if (carousel && prevBtn && nextBtn) {
-      let scrollPosition = 0;
-      const scrollAmount = 370; // card width (350px) + gap (20px)
-      
-      nextBtn.addEventListener('click', () => {
-        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
-        scrollPosition = Math.min(scrollPosition + scrollAmount, maxScroll);
-        carousel.style.transform = `translateX(-${scrollPosition}px)`;
-      });
-      
-      prevBtn.addEventListener('click', () => {
-        scrollPosition = Math.max(scrollPosition - scrollAmount, 0);
-        carousel.style.transform = `translateX(-${scrollPosition}px)`;
-      });
-    }
-
-    // FontAwesome fallback detection - ensure icons load properly
-    document.addEventListener('DOMContentLoaded', function() {
-        setTimeout(function() {
-            const testElement = document.createElement('i');
-            testElement.className = 'fab fa-linkedin';
-            testElement.style.position = 'absolute';
-            testElement.style.left = '-9999px';
-            document.body.appendChild(testElement);
-            
-            const computedStyle = window.getComputedStyle(testElement);
-            const fontFamily = computedStyle.getPropertyValue('font-family');
-            
-            // Only apply fallbacks if FontAwesome completely fails to load
-            if (!fontFamily.includes('Font Awesome')) {
-                // Add minimal CSS to ensure icons display as symbols
-                const style = document.createElement('style');
-                style.textContent = `
-                    .social-links a i {
-                        font-family: "Font Awesome 6 Brands", "FontAwesome", Arial, sans-serif !important;
-                        font-weight: 400 !important;
-                        color: #444444 !important;
-                    }
-                    .navbar-toggler-icon {
-                        font-family: "Font Awesome 6 Free", "FontAwesome", Arial, sans-serif !important;
-                        font-weight: 900 !important;
-                    }
-                `;
-                document.head.appendChild(style);
-            } else {
-                console.log('FontAwesome loaded successfully');
-            }
-            
-            document.body.removeChild(testElement);
-        }, 100);
-    });
-</script>
-</body>
-</html>
+</main><footer class="home-footer"><a href="#about-reing"><img src="assets/images/re-ing-logo.png" alt="re-ing" width="100"></a><nav aria-label="Footer"><a href="#service-overview" data-i18n="nav.services">服務</a><a href="#product-design" data-i18n="explore.browse">材料與產品</a><a href="#contact" data-i18n="nav.contact">聯絡我們</a><a href="https://www.instagram.com/taiwan_dotdesign" target="_blank" rel="noopener">Instagram ↗</a></nav><small>© re-ing</small></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="translations.js?v=2"></script><script src="hero-carousel.js"></script><script src="homepage.js?v=2"></script></body></html>

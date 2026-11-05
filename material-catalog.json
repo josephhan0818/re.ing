@@ -1,0 +1,436 @@
+[
+  {
+    "id": "ocean",
+    "name": {
+      "zh": "回收海廢",
+      "en": "Ocean waste",
+      "ja": "海洋廃棄物",
+      "nl": "Oceaanplastic"
+    },
+    "question": {
+      "zh": "從海邊回收，變成手中的設計？",
+      "en": "From the shore to a design you can hold?",
+      "ja": "海で回収した素材が、手のひらのデザインに？",
+      "nl": "Van de kust naar een ontwerp in je hand?"
+    },
+    "intro": {
+      "zh": "海廢不只被清理，也能重新成為有意義的物件。",
+      "en": "Recovered ocean plastic finds a new purpose in objects worth keeping.",
+      "ja": "回収した海洋プラスチックを、長く使いたいものへ。",
+      "nl": "Teruggewonnen oceaanplastic krijgt een nieuwe functie."
+    },
+    "applications": {
+      "zh": "獎盃、RE:TWIST",
+      "en": "Trophies · RE:TWIST",
+      "ja": "トロフィー・RE:TWIST",
+      "nl": "Trofeeën · RE:TWIST"
+    },
+    "image": "assets/images/ocean-waste.jpg",
+    "agency": false,
+    "products": [
+      {
+        "id": "whaleTrophy",
+        "name": {
+          "zh": "海廢再生鯨魚獎盃",
+          "en": "Ocean-waste whale trophy",
+          "ja": "海洋廃棄物のクジラトロフィー",
+          "nl": "Walvistrofee van oceaanplastic"
+        },
+        "image": "assets/images/material-stories/trophy.webp",
+        "url": "https://www.ddoott.com/pages/portfolio",
+        "key": "services.productDesign.products.whaleTrophy.title"
+      },
+      {
+        "id": "retwist",
+        "name": {
+          "zh": "RE:TWIST 轉圈圈計畫",
+          "en": "RE:TWIST",
+          "ja": "RE:TWIST",
+          "nl": "RE:TWIST"
+        },
+        "image": "assets/images/lucky_all-1.jpg",
+        "url": "retwist/",
+        "key": "retwist.name"
+      }
+    ],
+    "originImage": "assets/images/material-origins/ocean.webp",
+    "originAlt": {
+      "zh": "海面和岸邊髒污破損的廢棄保麗龍",
+      "en": "Dirty broken polystyrene debris at the waterline",
+      "ja": "海岸と海面に漂着した汚れた発泡スチロール",
+      "nl": "Vervuilde gebroken stukken piepschuim langs de waterlijn"
+    },
+    "originKind": "illustration",
+    "processedImage": "assets/images/ocean-waste.jpg"
+  },
+  {
+    "id": "toys",
+    "name": {
+      "zh": "回收玩具",
+      "en": "Recycled toys",
+      "ja": "回収おもちゃ",
+      "nl": "Gerecycled speelgoed"
+    },
+    "question": {
+      "zh": "玩具長大以後，會變成什麼？",
+      "en": "What do toys become when they grow up?",
+      "ja": "おもちゃが大きくなったら、何になる？",
+      "nl": "Wat worden speelgoedjes als ze groot zijn?"
+    },
+    "intro": {
+      "zh": "把童年的色彩，留在椅子、遊具與日常生活裡。",
+      "en": "Childhood colours return as chairs, play objects and everyday design.",
+      "ja": "思い出の色を、椅子や遊具、毎日の暮らしに。",
+      "nl": "Kleuren uit de kindertijd keren terug in stoelen en speelobjecten."
+    },
+    "applications": {
+      "zh": "露露椅、珊瑚椅、串串樂、搖芋片",
+      "en": "Lulu stool · Coral chair · Chain Love · Balance board",
+      "ja": "ルルスツール・コーラルチェア・串串樂・バランスボード",
+      "nl": "Lulu-kruk · Koraalstoel · Chain Love · Balansbord"
+    },
+    "image": "assets/images/recycled-toys.jpg",
+    "agency": false,
+    "products": [
+      {
+        "id": "luluChair",
+        "name": {
+          "zh": "露露椅",
+          "en": "Lulu stool / Tabouret cannelé",
+          "ja": "ルルスツール",
+          "nl": "Lulu-kruk"
+        },
+        "image": "assets/images/material-stories/lulu.webp",
+        "url": "https://www.ddoott.com/products/re-ing-tabouret-cannel%C3%A9-l",
+        "key": "services.productDesign.products.luluChair.title"
+      },
+      {
+        "id": "coralChair",
+        "name": {
+          "zh": "珊瑚椅",
+          "en": "Coral chair",
+          "ja": "コーラルチェア",
+          "nl": "Koraalstoel"
+        },
+        "image": "assets/images/material-stories/coral.webp",
+        "url": "https://www.ddoott.com/products/coral-chair",
+        "key": "services.productDesign.products.coralChair.title"
+      },
+      {
+        "id": "chainlove",
+        "name": {
+          "zh": "串串樂",
+          "en": "Chain Love",
+          "ja": "串串樂 / Chain Love",
+          "nl": "Chain Love"
+        },
+        "image": "assets/images/material-stories/chainlove.webp",
+        "url": "https://www.ddoott.com/pages/portfolio",
+        "key": "explore.product.chainlove"
+      },
+      {
+        "id": "balance",
+        "name": {
+          "zh": "搖芋片",
+          "en": "Balance board",
+          "ja": "バランスボード",
+          "nl": "Balansbord"
+        },
+        "image": "assets/images/material-stories/balance.webp",
+        "url": "https://www.ddoott.com/products/re-ing-sustainable-balance-board",
+        "key": "explore.product.balance"
+      }
+    ],
+    "originImage": "assets/images/material-origins/toys.webp",
+    "originAlt": {
+      "zh": "退役公園大型塑膠滑梯及遊具",
+      "en": "Discarded large plastic slides and playground equipment",
+      "ja": "廃棄された大型の滑り台と遊具",
+      "nl": "Afgedankte grote plastic glijbanen en speeltoestellen"
+    },
+    "originKind": "illustration",
+    "processedImage": "assets/images/recycled-toys.jpg"
+  },
+  {
+    "id": "bamboo",
+    "name": {
+      "zh": "竹纖維",
+      "en": "Bamboo fibre",
+      "ja": "竹繊維",
+      "nl": "Bamboevezel"
+    },
+    "question": {
+      "zh": "竹子，也能陪你吃一頓飯？",
+      "en": "Can bamboo join you at the table?",
+      "ja": "竹が、食卓の道具に？",
+      "nl": "Kan bamboe mee aan tafel?"
+    },
+    "intro": {
+      "zh": "從植物纖維出發，設計每天都用得到的餐桌物件。",
+      "en": "Plant fibres take shape as practical objects for the everyday table.",
+      "ja": "植物の繊維から、毎日の食卓で使うものを。",
+      "nl": "Plantaardige vezels worden praktische voorwerpen voor de eettafel."
+    },
+    "applications": {
+      "zh": "菱格盤、便當盒、餐具",
+      "en": "Diamond plates · Lunch boxes · Tableware",
+      "ja": "ダイヤ柄プレート・弁当箱・カトラリー",
+      "nl": "Ruitborden · Lunchboxen · Tafelgerei"
+    },
+    "image": "assets/images/bamboo-fiber.png",
+    "agency": false,
+    "products": [
+      {
+        "id": "bambooPlate",
+        "name": {
+          "zh": "菱格盤",
+          "en": "Diamond plate",
+          "ja": "ダイヤ柄プレート",
+          "nl": "Ruitbord"
+        },
+        "image": "assets/images/material-stories/plate.webp",
+        "url": "https://www.ddoott.com/products/re-ing-plate",
+        "key": "services.productDesign.products.bambooPlate.title"
+      },
+      {
+        "id": "lunchBox",
+        "name": {
+          "zh": "竹纖維便當盒",
+          "en": "Bamboo-fibre lunch box",
+          "ja": "竹繊維の弁当箱",
+          "nl": "Lunchbox van bamboevezel"
+        },
+        "image": "assets/images/material-stories/lunchbox.webp",
+        "url": "https://www.ddoott.com/products/re-ing-bamboo-fiber-lunchbox-l",
+        "key": "services.productDesign.products.lunchBox.title"
+      }
+    ],
+    "originImage": "assets/images/material-origins/bamboo.webp",
+    "originAlt": {
+      "zh": "原始竹稈",
+      "en": "Unprocessed bamboo stalks",
+      "ja": "加工前の竹の幹",
+      "nl": "Onbewerkte bamboestengels"
+    },
+    "originKind": "reference",
+    "processedImage": "assets/images/bamboo-fiber.png"
+  },
+  {
+    "id": "pulp",
+    "name": {
+      "zh": "回收紙漿",
+      "en": "Recycled pulp",
+      "ja": "再生紙パルプ",
+      "nl": "Gerecyclede papierpulp"
+    },
+    "question": {
+      "zh": "一張舊紙，能有多少種新樣子？",
+      "en": "How many new shapes can old paper take?",
+      "ja": "古い紙に、いくつの新しい形がある？",
+      "nl": "Hoeveel nieuwe vormen kan oud papier krijgen?"
+    },
+    "intro": {
+      "zh": "紙漿不只能做紙，還能塑成包裝、禮盒與紙扭蛋。",
+      "en": "Pulp goes beyond paper, taking shape as packaging, gift boxes and capsule shells.",
+      "ja": "紙パルプを、パッケージやギフトボックス、紙カプセルへ。",
+      "nl": "Papierpulp wordt verpakking, geschenkdoos of capsule."
+    },
+    "applications": {
+      "zh": "紙扭蛋、紙塑禮盒",
+      "en": "Paper capsules · Moulded-pulp gift boxes",
+      "ja": "紙カプセル・紙パルプギフトボックス",
+      "nl": "Papieren capsules · Gevormde geschenkdozen"
+    },
+    "image": "assets/images/paper-pulp.png",
+    "agency": false,
+    "products": [
+      {
+        "id": "catBox",
+        "name": {
+          "zh": "鳳梨酥貓咪造型紙漿禮盒",
+          "en": "Cat-shaped pulp gift box for pineapple cakes",
+          "ja": "パイナップルケーキ用・猫型紙パルプギフトボックス",
+          "nl": "Katvormige pulpdoos voor ananascakejes"
+        },
+        "image": "assets/images/material-stories/cat-gift.webp",
+        "url": "https://www.ddoott.com/products/%E6%97%BA%E8%90%8A%E8%B2%93%E7%A6%AE%E7%9B%92%E9%B3%B3%E6%A2%A8%E9%85%A53%E5%85%A5",
+        "key": "services.productDesign.products.catBox.title"
+      },
+      {
+        "id": "pulpGift",
+        "name": {
+          "zh": "紙塑禮盒",
+          "en": "Moulded-pulp gift boxes",
+          "ja": "紙パルプギフトボックス",
+          "nl": "Gevormde pulpgeschenkdozen"
+        },
+        "image": "assets/images/material-stories/pulp-gift.webp",
+        "url": "https://www.ddoott.com/pages/eco-design",
+        "key": "explore.product.pulpGift"
+      }
+    ],
+    "originImage": "assets/images/material-origins/pulp.webp",
+    "originAlt": {
+      "zh": "待回收的紙箱",
+      "en": "Cardboard boxes before recycling",
+      "ja": "回収前の段ボール箱",
+      "nl": "Kartonnen dozen voor recycling"
+    },
+    "originKind": "reference",
+    "processedImage": "assets/images/paper-pulp.png"
+  },
+  {
+    "id": "pet",
+    "name": {
+      "zh": "回收寶特瓶",
+      "en": "Recycled PET bottles",
+      "ja": "回収PETボトル",
+      "nl": "Gerecyclede PET-flessen"
+    },
+    "question": {
+      "zh": "寶特瓶，換個樣子繼續陪你出門？",
+      "en": "What if your next bag used to be a bottle?",
+      "ja": "そのバッグ、もとはPETボトル？",
+      "nl": "Was je volgende tas ooit een fles?"
+    },
+    "intro": {
+      "zh": "回收寶特瓶化為再生纖維，成為隨身的 rPET 包。",
+      "en": "Recovered PET bottles become recycled fibres and everyday rPET bags.",
+      "ja": "回収PETボトルから再生繊維へ、そして毎日のバッグに。",
+      "nl": "Ingezamelde PET-flessen worden vezels voor alledaagse tassen."
+    },
+    "applications": {
+      "zh": "rPET 包：手提款、脖圍款、圍巾款",
+      "en": "rPET bags: handbag, neck warmer and scarf",
+      "ja": "rPETバッグ：手提げ・ネックウォーマー・スカーフ",
+      "nl": "rPET-tassen: handtas, halswarmer en sjaal"
+    },
+    "image": "assets/images/pet-yarn.jpg",
+    "agency": false,
+    "products": [
+      {
+        "id": "rpetBag",
+        "name": {
+          "zh": "rPET 再生包・手提款",
+          "en": "rPET bag · Handbag",
+          "ja": "rPETバッグ・手提げタイプ",
+          "nl": "rPET-tas · Handtas"
+        },
+        "image": "assets/images/material-stories/rpet.webp",
+        "url": "https://www.ddoott.com/products/re-pet-bag-handbag",
+        "key": "explore.rpetHandbag"
+      },
+      {
+        "id": "rpetNeckWarmer",
+        "name": {
+          "zh": "rPET 再生包・脖圍款",
+          "en": "rPET bag · Neck warmer",
+          "ja": "rPETバッグ・ネックウォーマー",
+          "nl": "rPET-tas · Halswarmer"
+        },
+        "image": "assets/images/material-stories/re-bag-neck-warmer.webp",
+        "url": "https://www.ddoott.com/products/re-bag-neck-warmer",
+        "key": "explore.rpetNeckWarmer"
+      },
+      {
+        "id": "rpetScarf",
+        "name": {
+          "zh": "rPET 再生包・圍巾款",
+          "en": "rPET bag · Scarf",
+          "ja": "rPETバッグ・スカーフ",
+          "nl": "rPET-tas · Sjaal"
+        },
+        "image": "assets/images/material-stories/re-bag-scarf.webp",
+        "url": "https://www.ddoott.com/products/re-bag-scarf",
+        "key": "explore.rpetScarf"
+      }
+    ],
+    "originImage": "assets/images/material-origins/pet.webp",
+    "originAlt": {
+      "zh": "待回收的塑膠飲料瓶",
+      "en": "Plastic beverage bottles before recycling",
+      "ja": "回収前の飲料用プラスチックボトル",
+      "nl": "Plastic drankflessen voor recycling"
+    },
+    "originKind": "reference",
+    "processedImage": "assets/images/pet-yarn.jpg"
+  },
+  {
+    "id": "wood",
+    "name": {
+      "zh": "超木",
+      "en": "SuperWood™",
+      "ja": "SuperWood™",
+      "nl": "SuperWood™"
+    },
+    "question": {
+      "zh": "回收塑膠，也能有木的可能？",
+      "en": "Can recycled plastic open up new uses for wood?",
+      "ja": "回収プラスチックに、木の新しい可能性を？",
+      "nl": "Nieuwe mogelijkheden voor hout met gerecycled plastic?"
+    },
+    "intro": {
+      "zh": "代理超木材料，將一般廢棄塑料再利用於產品與空間。",
+      "en": "We represent SuperWood™, which turns ordinary discarded plastics into a material for products and spaces.",
+      "ja": "一般の廃プラスチックを製品や空間に活用できる素材、SuperWood™を取り扱っています。",
+      "nl": "Wij vertegenwoordigen SuperWood™, dat afgedankte plastics hergebruikt als materiaal voor producten en ruimtelijke toepassingen."
+    },
+    "applications": {
+      "zh": "回收塑膠木、產品與空間應用",
+      "en": "Recycled plastic-wood · Product and spatial applications",
+      "ja": "再生プラスチック木材・製品と空間への活用",
+      "nl": "Gerecycled kunststofhout · Producten en ruimtelijke toepassingen"
+    },
+    "image": "assets/images/super-wood.avif",
+    "agency": true,
+    "products": [],
+    "originImage": "assets/images/material-origins/wood.webp",
+    "originAlt": {
+      "zh": "一般廢棄塑料，包括塑膠薄膜和包裝碎片",
+      "en": "Ordinary discarded plastics, including film and packaging scraps",
+      "ja": "廃棄されたプラスチックフィルムや包装片",
+      "nl": "Afgedankte plastics zoals folie en verpakkingsresten"
+    },
+    "originKind": "illustration",
+    "processedImage": "assets/images/super-wood.avif"
+  },
+  {
+    "id": "pineapple",
+    "name": {
+      "zh": "鳳梨纖維",
+      "en": "Pineapple fibre",
+      "ja": "パイナップル繊維",
+      "nl": "Ananasvezel"
+    },
+    "question": {
+      "zh": "鳳梨除了吃，還能穿在身上？",
+      "en": "Pineapple you can wear?",
+      "ja": "パイナップルを、身につける？",
+      "nl": "Ananas die je kunt dragen?"
+    },
+    "intro": {
+      "zh": "代理鳳梨纖維材料，延伸到襪子、毛巾等生活織品。",
+      "en": "We represent pineapple-fibre materials for socks, towels and everyday textiles.",
+      "ja": "パイナップル繊維を取り扱い、靴下やタオルなどの繊維製品へ。",
+      "nl": "Wij vertegenwoordigen ananasvezels voor sokken, handdoeken en textiel."
+    },
+    "applications": {
+      "zh": "襪子、毛巾等織品",
+      "en": "Socks · Towels · Textiles",
+      "ja": "靴下・タオル・繊維製品",
+      "nl": "Sokken · Handdoeken · Textiel"
+    },
+    "image": "assets/images/pineapple-fiber.png",
+    "agency": true,
+    "products": [],
+    "originImage": "assets/images/material-origins/pineapple.webp",
+    "originAlt": {
+      "zh": "田間鳳梨植株的葉片",
+      "en": "Leaves of a pineapple plant in the field",
+      "ja": "畑のパイナップルの葉",
+      "nl": "Bladeren van een ananasplant op het veld"
+    },
+    "originKind": "reference",
+    "processedImage": "assets/images/pineapple-fiber.png"
+  }
+]
