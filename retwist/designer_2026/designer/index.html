@@ -13,6 +13,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Designer — RE:TWIST 2026</title>
+  <link rel="icon" href="../../../assets/images/favicon.png" type="image/png">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
@@ -151,24 +152,40 @@
     }
     .gallery-item:hover .gallery-image { transform: scale(1.06); }
 
-    /* ── Video ─────────────────────────────────────────────────── */
+    /* ── Video (vertical 9:16, matching designers_2025) ────────── */
     .video-section {
       padding: 6rem 0;
       background: #f8f8f8;
     }
+    .bg-story-section + .video-section {
+      border-top: 1px solid #e9e9e9;
+    }
+    .video-container {
+      max-width: 400px;
+      margin: 0 auto;
+    }
     .video-wrapper {
       position: relative;
-      padding-bottom: 56.25%; /* 16:9 */
+      padding-bottom: 177.78%; /* 9:16 vertical */
       height: 0;
       overflow: hidden;
       background: #000;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     }
-    .video-wrapper.vertical { padding-bottom: 177.78%; max-width: 380px; margin: 0 auto; }
     .video-wrapper iframe {
       position: absolute; inset: 0;
       width: 100%; height: 100%;
       border: none;
+    }
+    .video-description {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .video-description p {
+      color: #666;
+      font-size: 0.9rem;
+      font-weight: 300;
+      margin-bottom: 0;
     }
 
     /* ── Designer profile ──────────────────────────────────────── */
@@ -285,6 +302,7 @@
       .figure-hero { padding: 3rem 0 2rem; }
       .figure-title { font-size: 1.7rem; }
       .designer-links { flex-direction: column; }
+      .video-container { max-width: 350px; }
     }
     @media (max-width: 576px) {
       .navbar .lang-dropdown { order: 0; margin-right: 0.5rem; }
@@ -374,16 +392,35 @@
       </div>
     </section>
 
-    <!-- Video (hidden if no URL) -->
+    <!-- Background Story (hidden if empty) -->
+    <section class="design-story bg-story-section" id="bg-story-section" style="display:none">
+      <div class="container">
+        <h2 class="section-title" data-i18n="common.backgroundStory">Background Story</h2>
+        <div class="row">
+          <div class="col-lg-8 mx-auto" data-aos="fade-up">
+            <div class="story-content">
+              <p id="bg-story-text">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video (vertical 9:16 YouTube embed from Sheet col AH, hidden if no URL) -->
     <section class="video-section" id="video-section" style="display:none">
       <div class="container">
         <h2 class="section-title" data-i18n="common.video">Video</h2>
         <div class="row">
-          <div class="col-lg-9 mx-auto" data-aos="fade-up">
-            <div class="video-wrapper" id="video-wrapper">
-              <iframe id="video-iframe" src="" title="Designer Video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen loading="lazy"></iframe>
+          <div class="col-lg-10 mx-auto" data-aos="fade-up">
+            <div class="video-container">
+              <div class="video-wrapper" id="video-wrapper">
+                <iframe id="video-iframe" src="" title="Designer Video"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen loading="lazy"></iframe>
+              </div>
+              <div class="video-description">
+                <p id="video-caption"></p>
+              </div>
             </div>
           </div>
         </div>
@@ -460,11 +497,12 @@
     }
     function driveThumbnail(url, size = 'w800') {
       const id = driveId(url);
+      // ponytail: Google Drive serves <=w600 thumbs as JPEG (flattening alpha to black) for some RGBA PNGs; w800+ preserves PNG transparency
       return id ? `https://drive.google.com/thumbnail?id=${id}&sz=${size}` : '';
     }
     function youtubeEmbedUrl(url) {
       if (!url) return '';
-      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+      const m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
       return m ? `https://www.youtube.com/embed/${m[1]}` : '';
     }
     // Full CSV parser — handles quoted multiline cell values correctly
@@ -615,6 +653,7 @@
       const contactEmail = col(row, 6);  // contact email
       const portfolioUrl = col(row, 18); // portfolio website
       const socialUrl    = col(row, 19); // social media (Instagram/FB/etc.)
+      const videoUrl     = col(row, 33); // YouTube vertical video URL (col AH)
 
       const displayName  = lang === 'zh' ? (nameZh || nameEn)
                          : lang === 'nl' ? (nameNl || nameEn)
@@ -670,7 +709,7 @@
       const galleryGrid = document.getElementById('gallery-grid');
       if (sketchUrls.length) {
         galleryGrid.innerHTML = sketchUrls.slice(0, 10).map((url, i) => {
-          const th   = driveThumbnail(url, 'w600');
+          const th   = driveThumbnail(url, 'w800');
           const full = driveThumbnail(url, 'w1600');
           const label = `${displayTitle} ${i+1}`;
           return th ? `
@@ -684,25 +723,41 @@
         document.getElementById('gallery-section').style.display = 'none';
       }
 
-      // Background Story (repurpose video-section slot)
-      const videoSection = document.getElementById('video-section');
+      // Background Story
+      const bgSection = document.getElementById('bg-story-section');
       if (bgStory) {
+        bgSection.style.display = '';
+        document.getElementById('bg-story-text').innerHTML = bgStory.replace(/\n/g, '<br>');
+      } else {
+        bgSection.style.display = 'none';
+      }
+
+      // Vertical YouTube Video (col AH)
+      const videoSection = document.getElementById('video-section');
+      const videoIframe  = document.getElementById('video-iframe');
+      const embedUrl     = youtubeEmbedUrl(videoUrl);
+      if (embedUrl) {
         videoSection.style.display = '';
-        videoSection.innerHTML = `
-          <div class="container">
-            <h2 class="section-title">${tr('common.backgroundStory')}</h2>
-            <div class="row">
-              <div class="col-lg-8 mx-auto" data-aos="fade-up">
-                <div class="story-content">
-                  <p>${bgStory.replace(/\n/g, '<br>')}</p>
-                </div>
-              </div>
-            </div>
-          </div>`;
+        if (videoIframe.dataset.embedUrl !== embedUrl) {
+          videoIframe.src = embedUrl;
+          videoIframe.dataset.embedUrl = embedUrl;
+        }
+        videoIframe.title = `${displayTitle || displayName} — ${tr('common.video')}`;
+        const videoCaption = lang === 'zh' ? `觀看 ${displayName} 創作「${displayTitle}」的創作過程`
+                           : lang === 'ja' ? `${displayName} による「${displayTitle}」の制作過程をご覧ください`
+                           : lang === 'nl' ? `Bekijk het creatieve proces achter ${displayTitle} door ${displayName}`
+                           : `Watch the creative process behind ${displayTitle} by ${displayName}`;
+        document.getElementById('video-caption').textContent = videoCaption;
+      } else {
+        videoSection.style.display = 'none';
+        if (videoIframe.dataset.embedUrl) {
+          videoIframe.src = '';
+          delete videoIframe.dataset.embedUrl;
+        }
       }
 
       // Profile photo
-      const profileThumb = driveThumbnail(photoUrl, 'w600');
+      const profileThumb = driveThumbnail(photoUrl, 'w800');
       const profileImg = document.getElementById('profile-photo');
       if (profileThumb) {
         profileImg.src = profileThumb;
@@ -756,7 +811,7 @@
           const rTitleZh = col(r, 8);
           const rSketches = col(r, 14);
           const rFirst   = rSketches ? rSketches.split(',')[0].trim() : '';
-          const rImg     = rFirst ? driveThumbnail(rFirst, 'w400') : '';
+          const rImg     = rFirst ? driveThumbnail(rFirst, 'w800') : '';
           const rName  = lang === 'zh' ? (rNameZh || rNameEn) : rNameEn;
           const rTitle = lang === 'zh' ? (rTitleZh || rTitleEn) : rTitleEn;
           return `
