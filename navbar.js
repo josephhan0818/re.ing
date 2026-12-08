@@ -13,6 +13,25 @@
     var src = document.currentScript ? document.currentScript.getAttribute('src') : 'navbar.js';
     var root = src.split('?')[0].replace(/navbar\.js$/, '');
     var r = root || './';   // use "./" for brand href when root is empty (index page)
+    var isFile = window.location.protocol === 'file:';
+
+    // ponytail: clean directory hrefs (e.g. "retwist/", "1-UO", "../#contact") open folder listings under file://; resolve to index.html only for local preview
+    function resolveFileHref(href) {
+        if (!isFile || !href || /^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(href)) return href;
+        var url;
+        try { url = new URL(href, window.location.href); } catch (e) { return href; }
+        if (url.protocol !== 'file:') return href;
+        var last = url.pathname.split('/').pop();
+        if (url.pathname.endsWith('/')) {
+            url.pathname += 'index.html';
+            return url.href;
+        }
+        if (last && last.indexOf('.') === -1) {
+            url.pathname += '/index.html';
+            return url.href;
+        }
+        return href;
+    }
     var items = [
         ['#service-overview', '服務', 'Services', 'サービス', 'Diensten'],
         ['#product-design', '材料與產品', 'Materials & products', '素材と製品', 'Materialen & producten'],
@@ -87,7 +106,7 @@
 
     var navHTML = '<nav id="re-ing-navbar" class="navbar navbar-expand-xl fixed-top">\n'
         + '    <div class="container">\n'
-        + '        <a class="navbar-brand" href="' + r + '">\n'
+        + '        <a class="navbar-brand" href="' + resolveFileHref(r) + '">\n'
         + '            <img src="' + root + 'assets/images/re-ing-logo.png" alt="re-ing-logo">\n'
         + '        </a>\n'
         + '        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"\n'
@@ -97,7 +116,7 @@
         + '        <div class="collapse navbar-collapse" id="navbarNav">\n'
         + '            <ul class="navbar-nav ms-auto">\n'
         + items.map(function (item, index) {
-            return '<li class="nav-item"><a class="nav-link" data-nav-item="' + index + '" href="' + r + item[0] + '">' + item[2] + '</a></li>';
+            return '<li class="nav-item"><a class="nav-link" data-nav-item="' + index + '" href="' + resolveFileHref(r + item[0]) + '">' + item[2] + '</a></li>';
         }).join('')
         + '                <li class="nav-item dropdown lang-dropdown">\n'
         + '                    <a class="lang-toggle dropdown-toggle" href="#" id="langDropdown" role="button"\n'
@@ -142,6 +161,33 @@
                     bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
                 }
             });
+        });
+    }
+
+    if (isFile) {
+        function rewriteLink(link) {
+            var raw = link.getAttribute('href');
+            var resolved = resolveFileHref(raw);
+            if (resolved !== raw) link.setAttribute('href', resolved);
+            return resolved;
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('a[href]').forEach(rewriteLink);
+        });
+        document.addEventListener('mousedown', function (e) {
+            var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            if (link) rewriteLink(link);
+        }, true);
+        document.addEventListener('click', function (e) {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+            var raw = link.getAttribute('href');
+            var resolved = rewriteLink(link);
+            if (resolved !== raw) {
+                e.preventDefault();
+                window.location.href = resolved;
+            }
         });
     }
 }());
