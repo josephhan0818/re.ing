@@ -115,10 +115,10 @@
   <script src="../products.js"></script>
   <script>
     const copy = {
-      zh: { title: '感謝你的訂購！', body: '已透過 Stripe 完成付款，收據已寄送至你的電子郵件信箱。', backRetwist: '返回 RE:TWIST', backHome: '回到首頁', shipping: '運費', tax: '稅金（含稅）', total: '實付總計', email: '收件信箱' },
-      en: { title: 'Thank you for your order!', body: 'Your payment has been received via Stripe. A receipt has been sent to your email address.', backRetwist: 'Back to RE:TWIST', backHome: 'Back to Home', shipping: 'Shipping', tax: 'Tax (included)', total: 'Total Paid', email: 'Receipt email' },
-      ja: { title: 'ご注文ありがとうございます！', body: 'Stripe でのお支払いが完了しました。領収書をご登録のメールアドレスへお送りしました。', backRetwist: 'RE:TWIST へ戻る', backHome: 'ホームへ戻る', shipping: '送料', tax: '税額（内税）', total: 'お支払い合計', email: 'メールアドレス' },
-      nl: { title: 'Bedankt voor je bestelling!', body: 'Je betaling via Stripe is geslaagd. Een bevestiging is verzonden naar je e-mailadres.', backRetwist: 'Terug naar RE:TWIST', backHome: 'Terug naar Home', shipping: 'Verzending', tax: 'Btw (inbegrepen)', total: 'Totaal betaald', email: 'E-mailadres' }
+      zh: { title: '感謝你的訂購！', body: '已完成付款流程，我們將盡快為你安排出貨與收據通知。', backRetwist: '返回 RE:TWIST', backHome: '回到首頁', shipping: '運費', tax: '稅金（含稅）', total: '實付總計', email: '收件信箱', tradeNo: '綠界訂單編號', gateway: '付款方式' },
+      en: { title: 'Thank you for your order!', body: 'Your payment flow is complete. A confirmation receipt will be sent to your email.', backRetwist: 'Back to RE:TWIST', backHome: 'Back to Home', shipping: 'Shipping', tax: 'Tax (included)', total: 'Total Paid', email: 'Receipt email', tradeNo: 'ECPay Trade No.', gateway: 'Payment Gateway' },
+      ja: { title: 'ご注文ありがとうございます！', body: 'お支払いが完了しました。確認メールをお送りいたします。', backRetwist: 'RE:TWIST へ戻る', backHome: 'ホームへ戻る', shipping: '送料', tax: '税額（内税）', total: 'お支払い合計', email: 'メールアドレス', tradeNo: 'ECPay 注文番号', gateway: '決済方法' },
+      nl: { title: 'Bedankt voor je bestelling!', body: 'Je betaling is voltooid. Een bevestiging wordt verzonden naar je e-mailadres.', backRetwist: 'Terug naar RE:TWIST', backHome: 'Terug naar Home', shipping: 'Verzending', tax: 'Btw (inbegrepen)', total: 'Totaal betaald', email: 'E-mailadres', tradeNo: 'ECPay Ordernummer', gateway: 'Betaalmethode' }
     };
 
     function switchLanguage(lang) {
@@ -131,6 +131,7 @@
         if (copy[code][k]) el.textContent = copy[code][k];
       });
       if (window._orderData) renderSummary(window._orderData);
+      if (window._ecpayData) renderEcpaySummary(window._ecpayData);
       window.bootstrap?.Dropdown.getInstance(document.getElementById('langDropdown'))?.hide();
       return false;
     }
@@ -138,6 +139,23 @@
     function fmt(cents, currency) {
       const symbol = (currency || 'eur').toLowerCase() === 'eur' ? '€' : ((currency || '').toUpperCase() + ' ');
       return symbol + ((cents || 0) / 100).toFixed(2);
+    }
+
+    function renderEcpaySummary(info) {
+      const code = copy[document.documentElement.dataset.lang] ? document.documentElement.dataset.lang : 'en';
+      const t = copy[code];
+      const box = document.getElementById('order-summary');
+      const rows = [
+        `<div class="order-row"><span>${t.gateway}</span><span>ECPay 綠界科技</span></div>`
+      ];
+      if (info.tradeNo) {
+        rows.push(`<div class="order-row"><span>${t.tradeNo}</span><span>${info.tradeNo}</span></div>`);
+      }
+      if (info.amount) {
+        rows.push(`<div class="order-row order-total"><span>${t.total}</span><span>NT$${Number(info.amount).toLocaleString('en-US')}</span></div>`);
+      }
+      box.innerHTML = rows.join('');
+      box.hidden = false;
     }
 
     function renderSummary(data) {
@@ -166,8 +184,13 @@
 
     switchLanguage(localStorage.getItem('language') || 'zh');
 
-    const sessionId = new URLSearchParams(window.location.search).get('session_id');
-    if (sessionId && window.RETWIST_SHOP_CATALOG?.checkoutApiUrl) {
+    const qp = new URLSearchParams(window.location.search);
+    const provider = qp.get('provider');
+    const sessionId = qp.get('session_id');
+    if (provider === 'ecpay') {
+      window._ecpayData = { tradeNo: qp.get('tradeNo') || '', amount: qp.get('amount') || '' };
+      renderEcpaySummary(window._ecpayData);
+    } else if (sessionId && window.RETWIST_SHOP_CATALOG?.checkoutApiUrl) {
       fetch(`${window.RETWIST_SHOP_CATALOG.checkoutApiUrl}?session_id=${encodeURIComponent(sessionId)}`)
         .then(r => r.ok ? r.json() : null)
         .then(data => {
