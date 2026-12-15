@@ -190,7 +190,7 @@ export default async (req: Request) => {
   const freeEligible = subtotalCents >= catalog.freeShippingThresholdCents;
   const shippingOptions = freeEligible
     ? [
-        { amount: 0, label: "Free NL & EU Shipping (Orders €80+ · 2–6 business days)" },
+        { amount: 0, label: "Free NL & EU Shipping (Orders €54+ · 2–6 business days)" },
         { amount: 1695, label: "International Shipping (7–14 business days)" },
       ]
     : [
