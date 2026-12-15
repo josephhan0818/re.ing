@@ -1,4 +1,4 @@
-/* RE:TWIST Online Shop + Cart Drawer — Unified Taiwan ECPay Checkout (TW Delivery + Europe/Intl €36/€72 incl. Shipping) */
+/* RE:TWIST Online Shop + Cart Drawer — Routes directly to custom re-ing TapPay Checkout (/retwist/checkout/) */
 (function () {
   'use strict';
 
@@ -11,27 +11,18 @@
   var siteRoot = retwistPrefix + '../';
   var STORAGE_KEY = 'reing_retwist_cart_v1';
   var REGION_KEY = 'reing_retwist_region_v2';
-  var CUSTOMER_KEY = 'reing_retwist_customer_v1';
-
-  // Public ECPay official AIO staging credentials (ONLY for payment-stage.ecpay.com.tw test sandbox; live ddoott keys strictly live on Netlify server)
-  var ECPAY_STAGE = {
-    actionUrl: 'https://payment-stage.ecpay.com.tw/Cashier/AioCheckOut/V5',
-    merchantId: '3002607',
-    hashKey: 'pwFHCqoQZGmho4w6',
-    hashIV: 'EkRm7iFT261dpevs'
-  };
 
   var I18N = {
     zh: {
-      kicker: 'ONLINE SHOP / ECPAY · VISA · APPLE PAY',
+      kicker: 'ONLINE SHOP / TAPPAY · VISA · APPLE PAY',
       title: '線上選購 RE:TWIST',
       seriesTitle: '收藏這個系列',
-      noteTw: '台灣配送：6 入 NT$900／12 入 NT$1,800（滿 NT$1,800 免運），支援 Visa、Mastercard、JCB、Apple Pay、ATM 與超商代碼。',
-      noteEu: '歐洲／海外含運價：6 入 €36（NT$1,260）／12 入 €72（NT$2,520），已含國際運費！支援全球 Visa / Mastercard / Apple Pay（以新台幣結帳）。',
+      noteTw: '台灣配送：6 入 NT$900／12 入 NT$1,800（滿 NT$1,800 免運），站內直接刷卡結帳（Visa / Mastercard / JCB / Apple Pay）。',
+      noteEu: '歐洲／海外含運價：6 入 €36（NT$1,260）／12 入 €72（NT$2,520），已含國際運費！站內直接刷全球 Visa / Mastercard（以新台幣結帳）。',
       regionTw: '台灣配送（NT$）',
       regionEu: '歐洲／海外含運（€36 / €72）',
       qrBtn: '參展掃碼結帳 ↗',
-      testBadge: '綠界測試模式（卡號 4311-9522-2222-2222）',
+      testBadge: 'TapPay 測試模式（卡號 4242）',
       subPriceTw: '含稅價',
       subPriceEu: '含海外運費 · 約 NT${twd}',
       addToCart: '加入購物車',
@@ -44,34 +35,25 @@
       includedLabel: '已含運',
       freeLabel: '免運',
       totalLabel: '結帳總計（TWD）',
-      taxHintTw: '將前往綠界科技（ECPay）安全付款頁，支援 Visa / Mastercard / Apple Pay / ATM / 超商。',
-      taxHintEu: '歐洲價格已含國際運費；結帳頁將以新台幣 NT${twd} 透過綠界全球 Visa / Mastercard / Apple Pay 請款。',
-      checkoutBtn: '前往安全結帳（Visa / Apple Pay）',
-      redirecting: '正在前往綠界安全付款頁…',
+      taxHintTw: '下一步將進入 re-ing 專屬站內結帳頁，填寫收件資料並直接輸入卡號完成付款。',
+      taxHintEu: '歐洲價格已含國際運費；下一步將於 re-ing 站內結帳頁以 NT${twd} 完成刷卡。',
+      checkoutBtn: '前往結帳（填寫資料與刷卡）',
       remove: '移除',
       freeShipRemainingTw: '再加 {amount} 即享台灣免運（未滿運費 NT$80）',
       freeShipUnlockedTw: '已達 NT$1,800，享有台灣免運！',
       freeShipUnlockedEu: '€36（6入）／€72（12入）皆已包含歐洲國際運費！',
-      paymentMethods: 'ECPay 安全結帳 · Visa · Mastercard · JCB · Apple Pay · ATM',
-      shipHeading: '收件資訊（寫入訂單以便出貨）',
-      phName: '收件人姓名 *',
-      phPhone: '聯絡電話 *',
-      phEmail: 'Email（收據通知）*',
-      phCountry: '國家（例：Taiwan / Netherlands）*',
-      phAddress: '完整收件地址 *',
-      missingInfo: '請先填寫收件人姓名、Email 與完整地址再結帳。',
-      errorFallback: '結帳連線失敗，請稍後再試。'
+      paymentMethods: 'TapPay 站內安全結帳 · PCI-DSS · Visa · Mastercard · JCB · Apple Pay'
     },
     en: {
       kicker: 'ONLINE SHOP / VISA · MASTERCARD · APPLE PAY',
       title: 'Shop RE:TWIST',
       seriesTitle: 'Collect this series',
-      noteTw: 'Taiwan delivery: 6-pack NT$900 / 12-pack NT$1,800 (free TW shipping NT$1,800+). Visa, Mastercard, Apple Pay supported.',
-      noteEu: 'Europe & Intl (shipping included): 6-pack €36 (NT$1,260) / 12-pack €72 (NT$2,520). Charged in TWD via Visa, Mastercard or Apple Pay.',
+      noteTw: 'Taiwan delivery: 6-pack NT$900 / 12-pack NT$1,800 (free TW shipping NT$1,800+). Pay directly on-site with Visa / Mastercard / JCB.',
+      noteEu: 'Europe & Intl (shipping included): 6-pack €36 (NT$1,260) / 12-pack €72 (NT$2,520). On-site secure checkout charged in TWD.',
       regionTw: 'Taiwan (NT$)',
       regionEu: 'Europe / Intl (€36 · €72 incl. shipping)',
       qrBtn: 'Exhibition QR Pay ↗',
-      testBadge: 'ECPay Test Mode',
+      testBadge: 'TapPay Sandbox Mode',
       subPriceTw: 'incl. tax',
       subPriceEu: 'incl. intl shipping · NT${twd}',
       addToCart: 'Add to cart',
@@ -84,34 +66,25 @@
       includedLabel: 'Included',
       freeLabel: 'Free',
       totalLabel: 'Checkout Total (TWD)',
-      taxHintTw: 'Redirecting to ECPay secure checkout (Visa, Mastercard, Apple Pay).',
-      taxHintEu: 'International shipping is included. Charged in TWD (NT${twd}) via Visa, Mastercard or Apple Pay.',
-      checkoutBtn: 'Pay with Visa / Apple Pay',
-      redirecting: 'Opening secure checkout…',
+      taxHintTw: 'Continue to re-ing on-site checkout to enter shipping & payment details.',
+      taxHintEu: 'International shipping included. Charged in TWD (NT${twd}) on re-ing secure checkout.',
+      checkoutBtn: 'Proceed to Checkout',
       remove: 'Remove',
       freeShipRemainingTw: 'Add {amount} more for free Taiwan shipping (otherwise NT$80)',
       freeShipUnlockedTw: 'Unlocked free Taiwan shipping (NT$1,800+)!',
       freeShipUnlockedEu: 'Europe & international shipping is included in €36 / €72!',
-      paymentMethods: 'Secured by ECPay · Visa · Mastercard · JCB · Apple Pay',
-      shipHeading: 'Shipping details',
-      phName: 'Full name *',
-      phPhone: 'Phone number *',
-      phEmail: 'Email address *',
-      phCountry: 'Country (e.g. Netherlands) *',
-      phAddress: 'Full street address, postal code & city *',
-      missingInfo: 'Please fill in your name, email, and shipping address before checkout.',
-      errorFallback: 'Could not open checkout. Please try again.'
+      paymentMethods: 'Secured by TapPay · PCI-DSS · Visa · Mastercard · JCB · Apple Pay'
     },
     ja: {
       kicker: 'ONLINE SHOP / VISA · MASTERCARD · APPLE PAY',
       title: 'RE:TWIST オンラインストア',
       seriesTitle: 'このシリーズを購入',
       noteTw: '台湾配送：6個入 NT$900 / 12個入 NT$1,800（NT$1,800以上で送料無料）。',
-      noteEu: '海外・欧州配送（国際送料込み）：6個入 €36（NT$1,260）/ 12個入 €72（NT$2,520）。Visa・Mastercard・Apple Pay対応（TWD決済）。',
+      noteEu: '海外・欧州配送（国際送料込み）：6個入 €36（NT$1,260）/ 12個入 €72（NT$2,520）。サイト内で直接カード決済（TWD）。',
       regionTw: '台湾配送（NT$）',
       regionEu: '海外・欧州送料込み（€36 / €72）',
       qrBtn: '展示会 QR 決済 ↗',
-      testBadge: 'ECPay テストモード',
+      testBadge: 'TapPay テストモード',
       subPriceTw: '税込',
       subPriceEu: '国際送料込・NT${twd}',
       addToCart: 'カートに入れる',
@@ -124,34 +97,25 @@
       includedLabel: '送料込み',
       freeLabel: '無料',
       totalLabel: 'お支払い合計（TWD）',
-      taxHintTw: 'ECPay の安全な決済画面へ移動します（Visa / Apple Pay 対応）。',
-      taxHintEu: '国際送料込み価格です。Visa / Mastercard / Apple Pay にて NT${twd} で決済されます。',
-      checkoutBtn: 'Visa / Apple Pay で決済する',
-      redirecting: '決済画面へ移動中…',
+      taxHintTw: 're-ing 専用チェックアウト画面でお届け先とカード情報を入力します。',
+      taxHintEu: '国際送料込み価格です。チェックアウト画面で NT${twd} として決済されます。',
+      checkoutBtn: 'レジへ進む',
       remove: '削除',
       freeShipRemainingTw: 'あと {amount} で台湾送料無料',
       freeShipUnlockedTw: 'NT$1,800 以上で台湾送料無料！',
       freeShipUnlockedEu: '€36（6個入）/ €72（12個入）は国際送料込みです！',
-      paymentMethods: 'ECPay 安全決済 · Visa · Mastercard · JCB · Apple Pay',
-      shipHeading: 'お届け先情報',
-      phName: 'お名前 *',
-      phPhone: '電話番号 *',
-      phEmail: 'メールアドレス *',
-      phCountry: '国名（例：Japan / Netherlands）*',
-      phAddress: 'ご住所（郵便番号含む）*',
-      missingInfo: 'お名前・メールアドレス・ご住所をご入力ください。',
-      errorFallback: '決済画面を開けませんでした。もう一度お試しください。'
+      paymentMethods: 'TapPay 安全決済 · PCI-DSS · Visa · Mastercard · JCB'
     },
     nl: {
       kicker: 'ONLINE SHOP / VISA · MASTERCARD · APPLE PAY',
       title: 'Shop RE:TWIST',
       seriesTitle: 'Verzamel deze serie',
       noteTw: 'Levering Taiwan: 6-pack NT$900 / 12-pack NT$1.800 (gratis verzending vanaf NT$1.800).',
-      noteEu: 'Europa (incl. internationale verzending): 6-pack €36 (NT$1.260) / 12-pack €72 (NT$2.520). Betaal met Visa, Mastercard of Apple Pay (in TWD).',
+      noteEu: 'Europa (incl. internationale verzending): 6-pack €36 (NT$1.260) / 12-pack €72 (NT$2.520). Veilig direct op onze pagina afrekenen.',
       regionTw: 'Taiwan (NT$)',
       regionEu: 'Europa (€36 · €72 incl. verzending)',
       qrBtn: 'Beurs QR Betalen ↗',
-      testBadge: 'ECPay Testmodus',
+      testBadge: 'TapPay Testmodus',
       subPriceTw: 'incl. btw',
       subPriceEu: 'incl. verzending · NT${twd}',
       addToCart: 'In winkelwagen',
@@ -164,23 +128,14 @@
       includedLabel: 'Inbegrepen',
       freeLabel: 'Gratis',
       totalLabel: 'Totaal afrekenen (TWD)',
-      taxHintTw: 'Je wordt doorgestuurd naar ECPay (Visa, Mastercard, Apple Pay).',
-      taxHintEu: 'Internationale verzending is inbegrepen. Afrekening in TWD (NT${twd}) via Visa, Mastercard of Apple Pay.',
-      checkoutBtn: 'Betaal met Visa / Apple Pay',
-      redirecting: 'Betaalpagina openen…',
+      taxHintTw: 'Ga verder naar de re-ing betaalpagina om gegevens en kaart in te vullen.',
+      taxHintEu: 'Internationale verzending inbegrepen. Afrekening in TWD (NT${twd}).',
+      checkoutBtn: 'Ga naar afrekenen',
       remove: 'Verwijderen',
       freeShipRemainingTw: 'Nog {amount} voor gratis verzending in Taiwan',
       freeShipUnlockedTw: 'Gratis verzending in Taiwan (NT$1.800+)!',
       freeShipUnlockedEu: 'Internationale verzending naar Europa zit in €36 / €72 inbegrepen!',
-      paymentMethods: 'Beveiligd door ECPay · Visa · Mastercard · JCB · Apple Pay',
-      shipHeading: 'Bezorggegevens',
-      phName: 'Volledige naam *',
-      phPhone: 'Telefoonnummer *',
-      phEmail: 'E-mailadres *',
-      phCountry: 'Land (bijv. Netherlands) *',
-      phAddress: 'Volledig adres, postcode en stad *',
-      missingInfo: 'Vul je naam, e-mailadres en bezorgadres in om af te rekenen.',
-      errorFallback: 'Kon de betaalpagina niet openen. Probeer het opnieuw.'
+      paymentMethods: 'Beveiligd door TapPay · PCI-DSS · Visa · Mastercard · JCB'
     }
   };
 
@@ -203,47 +158,24 @@
     return getLang() === 'zh' ? 'tw' : 'eu';
   }
 
-  function loadCustomer() {
-    try {
-      var parsed = JSON.parse(localStorage.getItem(CUSTOMER_KEY) || '{}');
-      return {
-        name: parsed.name || '',
-        phone: parsed.phone || '',
-        email: parsed.email || '',
-        country: parsed.country || (loadRegion() === 'tw' ? 'Taiwan' : 'Netherlands'),
-        address: parsed.address || ''
-      };
-    } catch (e) {
-      return { name: '', phone: '', email: '', country: '', address: '' };
-    }
-  }
-
-  function saveCustomer() {
-    try { localStorage.setItem(CUSTOMER_KEY, JSON.stringify(customer)); } catch (e) {}
-  }
-
   var region = loadRegion();
-  var customer = loadCustomer();
 
   function setRegion(next) {
     if (next !== 'tw' && next !== 'eu') return;
     region = next;
     try { localStorage.setItem(REGION_KEY, next); } catch (e) {}
-    if (!customer.country || customer.country === 'Taiwan' || customer.country === 'Netherlands') {
-      customer.country = next === 'tw' ? 'Taiwan' : 'Netherlands';
-      saveCustomer();
-    }
-    checkoutError = '';
     renderShopMount();
     renderDrawer();
   }
 
-  function formatTwd(amount) {
-    return 'NT$' + Number(amount || 0).toLocaleString('en-US');
-  }
+  function formatTwd(amount) { return 'NT$' + Number(amount || 0).toLocaleString('en-US'); }
+  function formatEur(eur) { return '€' + Number(eur || 0).toLocaleString('en-US'); }
 
-  function formatEur(eur) {
-    return '€' + Number(eur || 0).toLocaleString('en-US');
+  function findProduct(id) {
+    for (var i = 0; i < catalog.products.length; i++) {
+      if (catalog.products[i].id === id) return catalog.products[i];
+    }
+    return null;
   }
 
   function loadCart() {
@@ -253,26 +185,15 @@
       return parsed.filter(function (entry) {
         return entry && findProduct(entry.id) && Number.isInteger(entry.quantity) && entry.quantity > 0;
       });
-    } catch (e) {
-      return [];
-    }
+    } catch (e) { return []; }
   }
 
   function saveCart(nextCart) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(nextCart)); } catch (e) {}
   }
 
-  function findProduct(id) {
-    for (var i = 0; i < catalog.products.length; i++) {
-      if (catalog.products[i].id === id) return catalog.products[i];
-    }
-    return null;
-  }
-
   var cart = loadCart();
   var isDrawerOpen = false;
-  var isCheckingOut = false;
-  var checkoutError = '';
 
   function totalCount() {
     return cart.reduce(function (sum, item) { return sum + item.quantity; }, 0);
@@ -308,7 +229,6 @@
     if (existing) existing.quantity = Math.min(20, existing.quantity + 1);
     else cart.push({ id: id, quantity: 1 });
     saveCart(cart);
-    checkoutError = '';
     renderDrawer();
     if (btnEl) {
       var orig = t('addToCart');
@@ -328,14 +248,12 @@
       }
     }
     saveCart(cart);
-    checkoutError = '';
     renderDrawer();
   }
 
   function removeItem(id) {
     cart = cart.filter(function (c) { return c.id !== id; });
     saveCart(cart);
-    checkoutError = '';
     renderDrawer();
   }
 
@@ -363,141 +281,12 @@
     document.body.style.overflow = '';
   }
 
-  function submitPostForm(actionUrl, fields) {
-    var form = document.createElement('form');
-    form.method = 'POST';
-    form.action = actionUrl;
-    form.style.display = 'none';
-    Object.keys(fields).forEach(function (k) {
-      var input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = k;
-      input.value = fields[k];
-      form.appendChild(input);
-    });
-    document.body.appendChild(form);
-    form.submit();
-  }
-
-  function ecpayUrlEncode(str) {
-    return encodeURIComponent(str)
-      .toLowerCase()
-      .replace(/%20/g, '+')
-      .replace(/%2d/g, '-')
-      .replace(/%5f/g, '_')
-      .replace(/%2e/g, '.')
-      .replace(/%21/g, '!')
-      .replace(/%2a/g, '*')
-      .replace(/%28/g, '(')
-      .replace(/%29/g, ')');
-  }
-
-  async function sha256HexUpper(str) {
-    var bytes = new TextEncoder().encode(str);
-    var hashBuf = await crypto.subtle.digest('SHA-256', bytes);
-    return Array.from(new Uint8Array(hashBuf))
-      .map(function (b) { return b.toString(16).padStart(2, '0'); })
-      .join('')
-      .toUpperCase();
-  }
-
-  function taiwanDateString() {
-    var tw = new Date(Date.now() + 8 * 60 * 60 * 1000);
-    var pad = function (n) { return String(n).padStart(2, '0'); };
-    return tw.getUTCFullYear() + '/' + pad(tw.getUTCMonth() + 1) + '/' + pad(tw.getUTCDate())
-      + ' ' + pad(tw.getUTCHours()) + ':' + pad(tw.getUTCMinutes()) + ':' + pad(tw.getUTCSeconds());
-  }
-
-  function cleanField(val, maxLen) {
-    return String(val || '').replace(/[\r\n#]+/g, ' ').trim().slice(0, maxLen);
-  }
-
-  async function buildStageEcpayFallback() {
-    var sub = subtotalTwd();
-    var ship = shippingTwd();
-    var total = sub + ship;
-    var names = cart.map(function (c) {
-      var p = findProduct(c.id);
-      var suffix = region === 'eu' ? (' (歐洲含運 €' + p.euEurAmount + ')') : '';
-      return ((p.name.zh || p.name.en).replace(/#/g, '')) + suffix + ' x ' + c.quantity;
-    });
-    if (ship > 0) names.push('台灣運費 x 1');
-    var tradeNo = 'REING' + String(Date.now()).slice(-11) + String(Math.floor(Math.random() * 900 + 100));
-    var backUrl = 'https://www.reing365.com/retwist/checkout-success/?provider=ecpay&tradeNo='
-      + encodeURIComponent(tradeNo) + '&amount=' + total + '&region=' + region;
-    var addrFull = cleanField([customer.country, customer.address].filter(Boolean).join(' '), 100);
-    var fields = {
-      MerchantID: ECPAY_STAGE.merchantId,
-      MerchantTradeNo: tradeNo,
-      MerchantTradeDate: taiwanDateString(),
-      PaymentType: 'aio',
-      TotalAmount: String(total),
-      TradeDesc: region === 'eu' ? ('RETWIST Intl EUR' + subtotalEur()) : 'RETWIST Taiwan Order',
-      ItemName: names.join('#').slice(0, 400),
-      ReturnURL: 'https://reing-checkout.netlify.app/.netlify/functions/ecpay-notify',
-      ClientBackURL: backUrl,
-      ChoosePayment: 'ALL',
-      EncryptType: '1',
-      NeedExtraPaidInfo: 'Y'
-    };
-    var cf1 = cleanField(region.toUpperCase() + '|' + customer.name + '|' + customer.phone, 50);
-    var cf2 = cleanField(customer.email, 50);
-    var cf3 = addrFull.slice(0, 50);
-    var cf4 = addrFull.slice(50, 100);
-    if (cf1) fields.CustomField1 = cf1;
-    if (cf2) fields.CustomField2 = cf2;
-    if (cf3) fields.CustomField3 = cf3;
-    if (cf4) fields.CustomField4 = cf4;
-
-    var keys = Object.keys(fields).sort(function (a, b) {
-      return a.toLowerCase().localeCompare(b.toLowerCase());
-    });
-    var raw = 'HashKey=' + ECPAY_STAGE.hashKey + '&'
-      + keys.map(function (k) { return k + '=' + fields[k]; }).join('&')
-      + '&HashIV=' + ECPAY_STAGE.hashIV;
-    fields.CheckMacValue = await sha256HexUpper(ecpayUrlEncode(raw));
-    return { actionUrl: ECPAY_STAGE.actionUrl, fields: fields };
-  }
-
-  async function startCheckout() {
-    if (isCheckingOut || cart.length === 0) return;
-    if (!customer.name.trim() || !customer.email.trim() || !customer.address.trim()) {
-      checkoutError = t('missingInfo');
-      renderDrawer();
-      return;
-    }
-    saveCustomer();
-    isCheckingOut = true;
-    checkoutError = '';
-    renderDrawer();
-
-    try {
-      var res = await fetch(catalog.ecpayApiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          items: cart.map(function (c) { return { id: c.id, quantity: c.quantity }; }),
-          region: region,
-          customer: customer
-        })
-      });
-      var data = await res.json();
-      if (!res.ok || !data.actionUrl || !data.fields) {
-        throw new Error((data && data.error) || 'ECPay checkout failed');
-      }
-      submitPostForm(data.actionUrl, data.fields);
-    } catch (err) {
-      if (catalog.mode === 'test' && window.crypto && window.crypto.subtle) {
-        var stageOrder = await buildStageEcpayFallback();
-        submitPostForm(stageOrder.actionUrl, stageOrder.fields);
-        return;
-      }
-      checkoutError = (err && err.message && err.message !== 'Failed to fetch')
-        ? err.message
-        : t('errorFallback');
-      isCheckingOut = false;
-      renderDrawer();
-    }
+  function goToCustomCheckout() {
+    if (cart.length === 0) return;
+    saveCart(cart);
+    try { localStorage.setItem(REGION_KEY, region); } catch (e) {}
+    var suffix = window.location.protocol === 'file:' ? 'checkout/index.html' : 'checkout/';
+    window.location.href = retwistPrefix + suffix + '?mode=' + encodeURIComponent(region);
   }
 
   function regionSwitchHTML() {
@@ -521,7 +310,7 @@
     });
     var lang = getLang();
     var isEu = region === 'eu';
-    var qrHref = retwistPrefix + 'pay/';
+    var qrHref = retwistPrefix + (window.location.protocol === 'file:' ? 'pay/index.html' : 'pay/');
 
     mount.className = 'rt-shop-section' + (compact ? ' rt-shop-compact' : '');
     mount.innerHTML = ''
@@ -564,20 +353,15 @@
       + '</div>';
 
     mount.querySelectorAll('[data-add-sku]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        addToCart(btn.getAttribute('data-add-sku'), btn);
-      });
+      btn.addEventListener('click', function () { addToCart(btn.getAttribute('data-add-sku'), btn); });
     });
     mount.querySelectorAll('[data-set-region]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        setRegion(btn.getAttribute('data-set-region'));
-      });
+      btn.addEventListener('click', function () { setRegion(btn.getAttribute('data-set-region')); });
     });
   }
 
   function ensureDrawerElements() {
     if (document.getElementById('rt-cart-fab')) return;
-
     var fab = document.createElement('button');
     fab.type = 'button';
     fab.id = 'rt-cart-fab';
@@ -618,15 +402,11 @@
     fab.innerHTML = '<span>' + t('cart') + '</span><span class="rt-cart-count">' + count + '</span>';
     fab.setAttribute('aria-label', t('cart') + ' (' + count + ')');
 
-    var shippingText;
-    if (isEu) {
-      shippingText = t('freeShipUnlockedEu');
-    } else {
-      var remTw = catalog.freeShippingThresholdTwd - subTw;
-      shippingText = remTw <= 0
-        ? t('freeShipUnlockedTw')
-        : t('freeShipRemainingTw').replace('{amount}', formatTwd(remTw));
-    }
+    var shippingText = isEu
+      ? t('freeShipUnlockedEu')
+      : (catalog.freeShippingThresholdTwd - subTw <= 0
+          ? t('freeShipUnlockedTw')
+          : t('freeShipRemainingTw').replace('{amount}', formatTwd(catalog.freeShippingThresholdTwd - subTw)));
 
     var itemsHTML = cart.length === 0
       ? '<div class="rt-drawer-empty">' + t('empty') + '</div>'
@@ -652,17 +432,7 @@
             + '  </div>'
             + '</div>'
             + '</div>';
-        }).join('')
-        + '<div class="rt-customer-form">'
-        + '  <h3>' + t('shipHeading') + '</h3>'
-        + '  <div class="rt-customer-row">'
-        + '    <input type="text" data-cust="name" placeholder="' + escapeAttr(t('phName')) + '" value="' + escapeAttr(customer.name) + '" autocomplete="name">'
-        + '    <input type="tel" data-cust="phone" placeholder="' + escapeAttr(t('phPhone')) + '" value="' + escapeAttr(customer.phone) + '" autocomplete="tel">'
-        + '  </div>'
-        + '  <input type="email" data-cust="email" placeholder="' + escapeAttr(t('phEmail')) + '" value="' + escapeAttr(customer.email) + '" autocomplete="email">'
-        + '  <input type="text" data-cust="country" placeholder="' + escapeAttr(t('phCountry')) + '" value="' + escapeAttr(customer.country) + '" autocomplete="country-name">'
-        + '  <input type="text" data-cust="address" placeholder="' + escapeAttr(t('phAddress')) + '" value="' + escapeAttr(customer.address) + '" autocomplete="street-address">'
-        + '</div>';
+        }).join('');
 
     var summaryRows = isEu
       ? '<div class="rt-subtotal-row"><span>' + t('subtotal') + '</span><span>' + formatEur(subEu) + '</span></div>'
@@ -688,15 +458,12 @@
       + '<div class="rt-drawer-foot">'
       + summaryRows
       + '  <p class="rt-tax-hint">' + taxHint + '</p>'
-      + '  <button type="button" class="rt-checkout-btn" id="rt-checkout-btn"' + (cart.length === 0 || isCheckingOut ? ' disabled' : '') + '>'
-      + (isCheckingOut ? t('redirecting') : t('checkoutBtn'))
-      + '  </button>'
-      + (checkoutError ? '<div class="rt-checkout-error" role="alert">' + checkoutError + '</div>' : '')
+      + '  <button type="button" class="rt-checkout-btn" id="rt-checkout-btn"' + (cart.length === 0 ? ' disabled' : '') + '>' + t('checkoutBtn') + '</button>'
       + '  <div class="rt-payment-badges">' + t('paymentMethods') + '</div>'
       + '</div>';
 
     document.getElementById('rt-drawer-close').addEventListener('click', closeDrawer);
-    document.getElementById('rt-checkout-btn').addEventListener('click', startCheckout);
+    document.getElementById('rt-checkout-btn').addEventListener('click', goToCustomCheckout);
     drawer.querySelectorAll('[data-set-region]').forEach(function (b) {
       b.addEventListener('click', function () { setRegion(b.getAttribute('data-set-region')); });
     });
@@ -709,12 +476,6 @@
     drawer.querySelectorAll('[data-remove-sku]').forEach(function (b) {
       b.addEventListener('click', function () { removeItem(b.getAttribute('data-remove-sku')); });
     });
-    drawer.querySelectorAll('[data-cust]').forEach(function (input) {
-      input.addEventListener('input', function () {
-        customer[input.getAttribute('data-cust')] = input.value;
-        saveCustomer();
-      });
-    });
   }
 
   function init() {
@@ -726,9 +487,6 @@
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-lang'] });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 }());

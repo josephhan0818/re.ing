@@ -259,7 +259,7 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../products.js?v=4"></script>
+  <script src="../products.js?v=5"></script>
   <script>
     const catalog = window.RETWIST_SHOP_CATALOG;
     const ECPAY_STAGE = {
@@ -286,25 +286,25 @@
         qrSummary: '📱 攤主專用：產生現場掃碼收款 QR Code',
         qrDesc: '選好品項、數量與取貨方式後，請客人直接用 iPhone 相機掃描即可透過 Apple Pay / Visa 結帳（右鍵可另存圖片列印立牌）。',
         needAddr: '選擇配送時請填寫姓名、Email 與完整收件地址。',
-        testNote: '目前為綠界測試模式（測試卡號 4311-9522-2222-2222，OTP：1234）'
+        testNote: '目前為 TapPay 測試模式（卡號 4242 4242 4242 4242）'
       },
       en: {
         title: 'Express QR Checkout',
-        sub: 'Pay fast with Apple Pay (Safari on iPhone/Mac) or global Visa / Mastercard / JCB. No shipping address needed for booth pickup.',
+        sub: 'Pay fast on re-ing custom checkout with Apple Pay or global Visa / Mastercard / JCB. No shipping address needed for booth pickup.',
         modeLabel: 'Pickup / Delivery',
         modePickup: 'Booth Pickup',
         modeTw: 'Taiwan Delivery',
         modeEu: 'Europe (€36/€72 incl.)',
         itemLabel: 'Select item',
-        payBtn: 'Pay with Apple Pay / Visa',
-        paying: 'Opening secure payment…',
+        payBtn: 'Continue to Payment',
+        paying: 'Opening checkout…',
         pickupNote: 'In-person pickup · Zero shipping fee · Apple Pay / Visa / Mastercard',
         twShipNote: 'Taiwan shipping: NT$80 (free over NT$1,800)',
         euShipNote: 'Intl shipping included · Charged in TWD (NT${twd}) via Visa / Apple Pay',
         qrSummary: '📱 Staff Tool: Generate Booth Payment QR Code',
-        qrDesc: 'Select item, quantity, and pickup/shipping above — let customers scan this QR code to pay instantly via Apple Pay or Visa.',
+        qrDesc: 'Select item, quantity, and pickup/shipping above — let customers scan this QR code to pay on our custom checkout page.',
         needAddr: 'Please fill in your name, email, and shipping address.',
-        testNote: 'ECPay Stage Test Mode active'
+        testNote: 'TapPay Sandbox Mode active'
       }
     };
 
@@ -385,115 +385,14 @@
       const countryEl = document.getElementById('cust-country');
       if (!countryEl.value) countryEl.value = mode === 'eu' ? 'Netherlands' : 'Taiwan';
 
-      const shareUrl = `https://www.reing365.com/retwist/pay/?sku=${encodeURIComponent(selectedSku)}&mode=${encodeURIComponent(mode)}&qty=${qty}`;
+      const shareUrl = `https://www.reing365.com/retwist/checkout/?sku=${encodeURIComponent(selectedSku)}&mode=${encodeURIComponent(mode)}&qty=${qty}`;
       document.getElementById('qr-url').textContent = shareUrl;
       document.getElementById('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=12&data=${encodeURIComponent(shareUrl)}`;
     }
 
-    function submitPostForm(actionUrl, fields) {
-      const form = document.createElement('form');
-      form.method = 'POST';
-      form.action = actionUrl;
-      form.style.display = 'none';
-      Object.keys(fields).forEach(k => {
-        const i = document.createElement('input');
-        i.type = 'hidden';
-        i.name = k;
-        i.value = fields[k];
-        form.appendChild(i);
-      });
-      document.body.appendChild(form);
-      form.submit();
-    }
-
-    function ecpayUrlEncode(str) {
-      return encodeURIComponent(str).toLowerCase()
-        .replace(/%20/g, '+').replace(/%2d/g, '-').replace(/%5f/g, '_').replace(/%2e/g, '.')
-        .replace(/%21/g, '!').replace(/%2a/g, '*').replace(/%28/g, '(').replace(/%29/g, ')');
-    }
-
-    async function sha256HexUpper(str) {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-    }
-
-    function twDate() {
-      const tw = new Date(Date.now() + 8 * 3600 * 1000);
-      const p = n => String(n).padStart(2, '0');
-      return `${tw.getUTCFullYear()}/${p(tw.getUTCMonth()+1)}/${p(tw.getUTCDate())} ${p(tw.getUTCHours())}:${p(tw.getUTCMinutes())}:${p(tw.getUTCSeconds())}`;
-    }
-
-    function clean(v, len) { return String(v || '').replace(/[\r\n#]+/g, ' ').trim().slice(0, len); }
-
-    async function checkout() {
-      const errEl = document.getElementById('pay-err');
-      errEl.hidden = true;
-      const customer = mode === 'pickup' ? {} : {
-        name: document.getElementById('cust-name').value.trim(),
-        phone: document.getElementById('cust-phone').value.trim(),
-        email: document.getElementById('cust-email').value.trim(),
-        country: document.getElementById('cust-country').value.trim(),
-        address: document.getElementById('cust-address').value.trim()
-      };
-      if (mode !== 'pickup' && (!customer.name || !customer.email || !customer.address)) {
-        errEl.textContent = t('needAddr');
-        errEl.hidden = false;
-        return;
-      }
-
-      const btn = document.getElementById('pay-now-btn');
-      btn.disabled = true;
-      btn.textContent = t('paying');
-
-      try {
-        const res = await fetch(catalog.ecpayApiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ items: [{ id: selectedSku, quantity: qty }], region: mode, customer })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.actionUrl || !data.fields) throw new Error(data.error || 'Checkout failed');
-        submitPostForm(data.actionUrl, data.fields);
-      } catch (e) {
-        if (catalog.mode === 'test' && window.crypto?.subtle) {
-          const p = currentProduct();
-          const totals = calcTotals();
-          const tradeNo = 'REING' + String(Date.now()).slice(-11) + String(Math.floor(Math.random() * 900 + 100));
-          const suffix = mode === 'eu' ? ` (歐洲含運 €${p.euEurAmount})` : mode === 'pickup' ? ' (展場現場取貨)' : '';
-          const names = [`${p.name.zh.replace(/#/g, '')}${suffix} x ${qty}`];
-          if (totals.shipTwd > 0) names.push('台灣運費 x 1');
-          const addr = clean([customer.country, customer.address].filter(Boolean).join(' '), 100);
-          const fields = {
-            MerchantID: ECPAY_STAGE.merchantId,
-            MerchantTradeNo: tradeNo,
-            MerchantTradeDate: twDate(),
-            PaymentType: 'aio',
-            TotalAmount: String(totals.twdTotal),
-            TradeDesc: mode === 'eu' ? `RETWIST Intl EUR${totals.eurTotal}` : mode === 'pickup' ? 'RETWIST Exhibition Pickup' : 'RETWIST Taiwan Order',
-            ItemName: names.join('#').slice(0, 400),
-            ReturnURL: 'https://reing-checkout.netlify.app/.netlify/functions/ecpay-notify',
-            ClientBackURL: `https://www.reing365.com/retwist/checkout-success/?provider=ecpay&tradeNo=${encodeURIComponent(tradeNo)}&amount=${totals.twdTotal}&region=${mode}`,
-            ChoosePayment: 'ALL',
-            EncryptType: '1',
-            NeedExtraPaidInfo: 'Y'
-          };
-          const cf1 = clean(`${mode.toUpperCase()}|${customer.name || ''}|${customer.phone || ''}`, 50);
-          const cf2 = clean(customer.email || '', 50);
-          if (cf1) fields.CustomField1 = cf1;
-          if (cf2) fields.CustomField2 = cf2;
-          if (addr.slice(0, 50)) fields.CustomField3 = addr.slice(0, 50);
-          if (addr.slice(50, 100)) fields.CustomField4 = addr.slice(50, 100);
-          const keys = Object.keys(fields).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-          const raw = `HashKey=${ECPAY_STAGE.hashKey}&` + keys.map(k => `${k}=${fields[k]}`).join('&') + `&HashIV=${ECPAY_STAGE.hashIV}`;
-          fields.CheckMacValue = await sha256HexUpper(ecpayUrlEncode(raw));
-          submitPostForm(ECPAY_STAGE.actionUrl, fields);
-          return;
-        }
-        errEl.textContent = e.message || 'Checkout failed';
-        errEl.hidden = false;
-        btn.disabled = false;
-        btn.textContent = t('payBtn');
-      }
+    function checkout() {
+      const target = window.location.protocol === 'file:' ? '../checkout/index.html' : '../checkout/';
+      window.location.href = `${target}?sku=${encodeURIComponent(selectedSku)}&mode=${encodeURIComponent(mode)}&qty=${qty}`;
     }
 
     document.querySelectorAll('.mode-btn').forEach(btn => {

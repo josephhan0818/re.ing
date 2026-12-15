@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>結帳 | RE:TWIST — re-ing</title>
+  <link rel="icon" href="../../assets/images/favicon.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --card: #ffffff;
+      --line: #e5e5e5;
+      --ink: #111111;
+      --muted: #666666;
+      --accent: #111111;
+      --ok: #2e7d32;
+      --err: #c62828;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Montserrat", "Noto Sans TC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .co-shell {
+      max-width: 1120px;
+      margin: 102px auto 5rem;
+      padding: 0 1.25rem;
+    }
+    .co-steps {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .co-steps .is-active {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .co-summary-bar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 1.15rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .co-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .co-summary-total {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .co-summary-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .co-summary-items {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #efefef;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .co-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      font-size: 0.9rem;
+    }
+    .co-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .co-summary-left img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border: 1px solid #eee;
+      background: #f3f3f1;
+    }
+    .co-qty-inline {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #d4d4d4;
+      margin-left: 0.5rem;
+    }
+    .co-qty-inline button {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .co-qty-inline span {
+      min-width: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .co-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .co-col {
+      display: grid;
+      gap: 1.5rem;
+    }
+    .co-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 1.5rem;
+    }
+    .co-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid #efefef;
+    }
+    .co-card-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .co-card-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .co-field {
+      margin-bottom: 1rem;
+    }
+    .co-field:last-child {
+      margin-bottom: 0;
+    }
+    .co-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.4rem;
+    }
+    .co-input,
+    .co-textarea,
+    .co-select {
+      width: 100%;
+      border: 1px solid #d4d4d4;
+      background: #fff;
+      color: var(--ink);
+      padding: 0.65rem 0.8rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: border-color 0.2s ease;
+    }
+    .co-input:focus,
+    .co-textarea:focus,
+    .co-select:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+    .co-textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+    .co-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    .co-help {
+      margin: 0.35rem 0 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .co-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1.5px solid var(--ink);
+      margin-bottom: 1.1rem;
+    }
+    .co-mode-btn {
+      appearance: none;
+      border: none;
+      background: #fff;
+      color: #333;
+      padding: 0.6rem 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .co-mode-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #fff;
+    }
+    .co-check-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      color: #333;
+      cursor: pointer;
+      margin-bottom: 0.9rem;
+    }
+    /* TapPay Secure Iframe Containers */
+    .tpfield {
+      height: 44px;
+      width: 100%;
+      border: 1px solid #d4d4d4;
+      background: #fff;
+      padding: 0 0.8rem;
+      transition: border-color 0.2s ease;
+    }
+    .tpfield.tappay-field-focus {
+      border-color: var(--ink);
+    }
+    .tpfield.is-valid {
+      border-color: var(--ok);
+    }
+    .tpfield.is-invalid {
+      border-color: var(--err);
+    }
+    .co-card-brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      font-size: 0.82rem;
+      color: #444;
+    }
+    .co-brand-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border: 1px solid #d4d4d4;
+      background: #fafafa;
+    }
+    .co-apple-pay-btn {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.85rem 1rem;
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+    .co-apple-pay-btn.is-visible {
+      display: flex;
+    }
+    .co-trust-note {
+      margin-top: 1rem;
+      padding: 0.75rem 0.9rem;
+      background: #fafafa;
+      border: 1px solid #efefef;
+      font-size: 0.75rem;
+      color: #555;
+      line-height: 1.6;
+    }
+    .co-test-banner {
+      margin-bottom: 1.25rem;
+      padding: 0.75rem 1rem;
+      background: #fff;
+      border: 1px solid var(--ink);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .co-footer-bar {
+      margin-top: 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .co-back-link {
+      color: #444;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .co-back-link:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+    .co-submit-wrap {
+      flex: 1;
+      max-width: 440px;
+      margin-left: auto;
+    }
+    .co-submit-btn {
+      width: 100%;
+      appearance: none;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      padding: 0.95rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+    .co-submit-btn:hover:not(:disabled) {
+      background: #2b2b2b;
+    }
+    .co-submit-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .co-error-box {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.82rem;
+    }
+    .co-empty {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+    @media (max-width: 860px) {
+      .co-grid {
+        grid-template-columns: 1fr;
+      }
+      .co-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .co-submit-wrap {
+        max-width: none;
+        width: 100%;
+      }
+    }
+  </style>
+  <script src="https://js.tappaysdk.com/sdk/tpdirect/v5.19.2"></script>
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+  <script src="../../navbar.js?v=3"></script>
+
+  <main class="co-shell">
+    <nav class="co-steps" aria-label="Checkout steps">
+      <a href="../" style="color:inherit;text-decoration:none;" data-i18n="stepCart">購物車</a>
+      <span>»</span>
+      <span class="is-active" data-i18n="stepInfo">填寫資料與付款</span>
+      <span>»</span>
+      <span data-i18n="stepDone">訂單確認</span>
+    </nav>
+
+    <div id="co-test-banner" class="co-test-banner" hidden>
+      <strong data-i18n="testTitle">TapPay 測試模式（不會實際扣款）</strong>
+      <span data-i18n="testCard">測試卡號：4242 4242 4242 4242 · 效期：任意未來月年（如 12/30）· 安全碼：123</span>
+    </div>
+
+    <div id="co-empty" class="co-empty" hidden>
+      <h2 style="font-size:1.3rem;margin-bottom:.75rem;" data-i18n="emptyTitle">購物車目前是空的</h2>
+      <p style="color:#666;margin-bottom:1.5rem;" data-i18n="emptyDesc">請先挑選 RE:TWIST 6 入組或 12 入組再進入結帳。</p>
+      <a href="../" class="co-submit-btn" style="display:inline-block;width:auto;text-decoration:none;" data-i18n="goShop">前往選購 RE:TWIST</a>
+    </div>
+
+    <div id="co-main">
+      <!-- Top Order Summary Bar -->
+      <details class="co-summary-bar" open>
+        <summary class="co-summary-head">
+          <div>
+            <p class="co-summary-total" id="summary-total-heading">合計：NT$900</p>
+            <span class="co-summary-sub" id="summary-total-sub"></span>
+          </div>
+          <span style="font-size:.82rem;color:#555;" data-i18n="toggleItems">展開／收合商品明細 ▾</span>
+        </summary>
+        <div class="co-summary-items" id="summary-items"></div>
+      </details>
+
+      <!-- Two-Column Custom Checkout Layout -->
+      <div class="co-grid">
+        <!-- Left Column: Customer Info + Order Note -->
+        <div class="co-col">
+          <section class="co-card">
+            <div class="co-card-head">
+              <h2 data-i18n="custTitle">顧客資料</h2>
+            </div>
+            <div class="co-field">
+              <label for="cust-name" data-i18n="custName">顧客名稱 *</label>
+              <input id="cust-name" class="co-input" type="text" autocomplete="name" placeholder="王小明 / Alex Chen">
+            </div>
+            <div class="co-field">
+              <label for="cust-email" data-i18n="custEmail">電子信箱 *</label>
+              <input id="cust-email" class="co-input" type="email" autocomplete="email" placeholder="name@example.com">
+              <p class="co-help" data-i18n="emailHelp">訂單通知與收據將寄送至此 Email</p>
+            </div>
+            <div class="co-field">
+              <label for="cust-phone" data-i18n="custPhone">電話號碼 *</label>
+              <input id="cust-phone" class="co-input" type="tel" autocomplete="tel" placeholder="+886 912-345-678 / +31 6-1234-5678">
+            </div>
+          </section>
+
+          <section class="co-card">
+            <div class="co-card-head">
+              <h2 data-i18n="noteTitle">訂單備註</h2>
+            </div>
+            <div class="co-field">
+              <textarea id="order-note" class="co-textarea" placeholder="有什麼想告訴我們嗎？（例如指定收貨時段、公司抬頭統編等）"></textarea>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Delivery Info + TapPay Embedded Card Form -->
+        <div class="co-col">
+          <section class="co-card">
+            <div class="co-card-head">
+              <h2 data-i18n="shipTitle">送貨資料</h2>
+              <span class="co-card-meta" id="ship-fee-meta">運費：NT$80</span>
+            </div>
+
+            <div class="co-mode-tabs" role="group" aria-label="Delivery method">
+              <button type="button" class="co-mode-btn" data-mode="tw" aria-pressed="true" data-i18n="modeTw">台灣配送</button>
+              <button type="button" class="co-mode-btn" data-mode="eu" aria-pressed="false" data-i18n="modeEu">歐洲含運 (€36/€72)</button>
+              <button type="button" class="co-mode-btn" data-mode="pickup" aria-pressed="false" data-i18n="modePickup">展場現場取貨</button>
+            </div>
+
+            <p id="pickup-note" class="co-help" style="margin-bottom:.75rem;color:#333;" hidden data-i18n="pickupNote">
+              已選擇「展場現場取貨」，免運費且免填寄件地址，付款完成後出示訂單確認畫面即可領取。
+            </p>
+
+            <div id="delivery-fields">
+              <label class="co-check-label">
+                <input type="checkbox" id="same-as-customer" checked>
+                <span data-i18n="sameAsCust">收件人資料與顧客資料相同</span>
+              </label>
+
+              <div id="recipient-extra" hidden>
+                <div class="co-row-2">
+                  <div class="co-field">
+                    <label for="rec-name" data-i18n="recName">收件人名稱 *</label>
+                    <input id="rec-name" class="co-input" type="text">
+                  </div>
+                  <div class="co-field">
+                    <label for="rec-phone" data-i18n="recPhone">收件人電話 *</label>
+                    <input id="rec-phone" class="co-input" type="tel">
+                  </div>
+                </div>
+              </div>
+
+              <div class="co-row-2">
+                <div class="co-field">
+                  <label for="ship-country" data-i18n="shipCountry">國家 / 地區 *</label>
+                  <input id="ship-country" class="co-input" type="text" value="Taiwan">
+                </div>
+                <div class="co-field">
+                  <label for="ship-zip" data-i18n="shipZip">郵遞區號</label>
+                  <input id="ship-zip" class="co-input" type="text" autocomplete="postal-code" placeholder="110 / 3063 NS">
+                </div>
+              </div>
+              <div class="co-field">
+                <label for="ship-address" data-i18n="shipAddr">完整收件地址 *</label>
+                <input id="ship-address" class="co-input" type="text" autocomplete="street-address" placeholder="縣市、區域、街道門牌 / Street, City">
+              </div>
+            </div>
+          </section>
+
+          <section class="co-card">
+            <div class="co-card-head">
+              <h2 data-i18n="payTitle">付款資料</h2>
+              <span class="co-card-meta" id="pay-total-meta">合計：NT$900</span>
+            </div>
+
+            <button type="button" id="apple-pay-btn" class="co-apple-pay-btn">
+              <span> Pay</span>
+            </button>
+
+            <div class="co-card-brand-bar">
+              <span data-i18n="cardMethod">信用卡（VISA / Mastercard / JCB）</span>
+              <span class="co-brand-pill" id="card-brand-badge">READY</span>
+            </div>
+
+            <div class="co-field">
+              <label for="card-holder" data-i18n="cardHolder">持卡人姓名</label>
+              <input id="card-holder" class="co-input" type="text" autocomplete="cc-name" placeholder="與信用卡面相同 / Name on card">
+            </div>
+
+            <div class="co-field">
+              <label data-i18n="cardNum">卡號 *</label>
+              <div class="tpfield" id="card-number"></div>
+            </div>
+
+            <div class="co-row-2">
+              <div class="co-field">
+                <label data-i18n="cardExp">有效期 (MM/YY) *</label>
+                <div class="tpfield" id="card-expiration-date"></div>
+              </div>
+              <div class="co-field">
+                <label data-i18n="cardCcv">安全碼 (CVC) *</label>
+                <div class="tpfield" id="card-ccv"></div>
+              </div>
+            </div>
+
+            <div class="co-trust-note" data-i18n="trustNote">
+              🔒 本金流服務由 TapPay（喬睿科技）提供，通過 PCI-DSS 國際信用卡組織最高等級認證，所有卡號皆直接加密傳送至收單銀行，不經過本網站伺服器，支援台灣與海外信用卡刷卡。
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Bottom Submit Bar -->
+      <section class="co-footer-bar">
+        <a href="../" class="co-back-link" data-i18n="backShop">‹ 返回 RE:TWIST 商店</a>
+        <div class="co-submit-wrap">
+          <label class="co-check-label" style="margin-bottom:.85rem;">
+            <input type="checkbox" id="agree-terms" checked>
+            <span data-i18n="agreeTerms">我同意 re-ing 購物條款與隱私權政策，並確認以上訂單金額與寄送資訊。</span>
+          </label>
+          <button type="button" id="submit-order-btn" class="co-submit-btn" disabled data-i18n="submitBtn">提交訂單並付款</button>
+          <div id="co-error" class="co-error-box" role="alert" hidden></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../products.js?v=5"></script>
+  <script>
+    const catalog = window.RETWIST_SHOP_CATALOG;
+    const STORAGE_KEY = 'reing_retwist_cart_v1';
+    const REGION_KEY = 'reing_retwist_region_v2';
+    const CUSTOMER_KEY = 'reing_retwist_customer_v1';
+
+    const COPY = {
+      zh: {
+        stepCart: '購物車', stepInfo: '填寫資料與付款', stepDone: '訂單確認',
+        testTitle: 'TapPay 測試模式（不會實際扣款）',
+        testCard: '測試卡號：4242 4242 4242 4242 · 效期：12/30 · 安全碼：123',
+        emptyTitle: '購物車目前是空的', emptyDesc: '請先挑選 RE:TWIST 6 入組或 12 入組再進入結帳。', goShop: '前往選購 RE:TWIST',
+        toggleItems: '展開／收合商品明細 ▾',
+        custTitle: '顧客資料', custName: '顧客名稱 *', custEmail: '電子信箱 *',
+        emailHelp: '訂單通知與收據將寄送至此 Email', custPhone: '電話號碼 *',
+        noteTitle: '訂單備註', shipTitle: '送貨資料',
+        modeTw: '台灣配送', modeEu: '歐洲含運 (€36/€72)', modePickup: '展場現場取貨',
+        pickupNote: '已選擇「展場現場取貨」，免運費且免填寄件地址，付款完成後出示訂單確認畫面即可領取。',
+        sameAsCust: '收件人資料與顧客資料相同', recName: '收件人名稱 *', recPhone: '收件人電話 *',
+        shipCountry: '國家 / 地區 *', shipZip: '郵遞區號', shipAddr: '完整收件地址 *',
+        payTitle: '付款資料', cardMethod: '信用卡（VISA / Mastercard / JCB）',
+        cardHolder: '持卡人姓名', cardNum: '卡號 *', cardExp: '有效期 (MM/YY) *', cardCcv: '安全碼 (CVC) *',
+        trustNote: '🔒 本金流服務由 TapPay（喬睿科技）提供，通過 PCI-DSS 國際信用卡組織最高等級認證，所有卡號皆直接加密傳送至收單銀行，不經過本網站伺服器，支援台灣與海外信用卡刷卡。',
+        backShop: '‹ 返回 RE:TWIST 商店',
+        agreeTerms: '我同意 re-ing 購物條款與隱私權政策，並確認以上訂單金額與寄送資訊。',
+        submitBtn: '提交訂單並付款', submitting: '正在安全授權付款…',
+        errFields: '請填寫完整的顧客姓名、Email、電話，以及收件地址。',
+        errTerms: '請先勾選同意購物條款與隱私權政策。',
+        errCard: '請確認信用卡卡號、有效期限與安全碼填寫正確。'
+      },
+      en: {
+        stepCart: 'Cart', stepInfo: 'Details & Payment', stepDone: 'Confirmation',
+        testTitle: 'TapPay Sandbox Mode (No real charge)',
+        testCard: 'Test Card: 4242 4242 4242 4242 · Exp: 12/30 · CVC: 123',
+        emptyTitle: 'Your cart is empty', emptyDesc: 'Select a RE:TWIST 6-pack or 12-pack before checkout.', goShop: 'Shop RE:TWIST',
+        toggleItems: 'Show / Hide items ▾',
+        custTitle: 'Customer Information', custName: 'Full Name *', custEmail: 'Email Address *',
+        emailHelp: 'Order confirmation & receipt will be sent here', custPhone: 'Phone Number *',
+        noteTitle: 'Order Notes', shipTitle: 'Delivery Details',
+        modeTw: 'Taiwan Delivery', modeEu: 'Europe (€36/€72 incl.)', modePickup: 'Booth Pickup',
+        pickupNote: 'Exhibition Booth Pickup selected — no shipping fee or address needed. Show your confirmation screen at the booth.',
+        sameAsCust: 'Recipient same as customer', recName: 'Recipient Name *', recPhone: 'Recipient Phone *',
+        shipCountry: 'Country / Region *', shipZip: 'Postal Code', shipAddr: 'Full Shipping Address *',
+        payTitle: 'Payment Details', cardMethod: 'Credit / Debit Card (VISA / Mastercard / JCB)',
+        cardHolder: 'Cardholder Name', cardNum: 'Card Number *', cardExp: 'Expiry (MM/YY) *', cardCcv: 'Security Code (CVC) *',
+        trustNote: '🔒 Payments are secured by TapPay (PCI-DSS Level 1 certified). Your card details are tokenized directly inside encrypted iframes and never touch our servers. Global Visa / Mastercard / JCB supported.',
+        backShop: '‹ Back to RE:TWIST Shop',
+        agreeTerms: 'I agree to the re-ing Terms of Service & Privacy Policy and confirm my order total.',
+        submitBtn: 'Place Order & Pay', submitting: 'Authorizing payment…',
+        errFields: 'Please complete your name, email, phone, and shipping address.',
+        errTerms: 'Please agree to the terms before submitting.',
+        errCard: 'Please check your card number, expiry date, and CVC.'
+      }
+    };
+
+    function getLang() {
+      const l = (document.documentElement.dataset.lang || localStorage.getItem('language') || 'zh').toLowerCase().split('-')[0];
+      return l === 'zh' ? 'zh' : 'en';
+    }
+    function t(k) { return (COPY[getLang()] && COPY[getLang()][k]) || COPY.en[k] || k; }
+
+    function findProduct(id) { return catalog.products.find(p => p.id === id) || null; }
+
+    // Load cart (also supports direct URL ?sku=...&qty=...&mode=... from QR code page!)
+    const qp = new URLSearchParams(window.location.search);
+    let cart = [];
+    if (qp.get('sku') && findProduct(qp.get('sku'))) {
+      const q = Math.max(1, Math.min(20, parseInt(qp.get('qty') || '1', 10) || 1));
+      cart = [{ id: qp.get('sku'), quantity: q }];
+    } else {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (Array.isArray(raw)) cart = raw.filter(i => i && findProduct(i.id) && i.quantity > 0);
+      } catch (e) {}
+    }
+
+    let mode = ['tw', 'eu', 'pickup'].includes(qp.get('mode'))
+      ? qp.get('mode')
+      : (localStorage.getItem(REGION_KEY) === 'eu' ? 'eu' : 'tw');
+
+    let canGetPrime = false;
+    let isSubmitting = false;
+
+    function saveCart() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (e) {}
+    }
+
+    function calcTotals() {
+      let subTwd = 0, subEur = 0;
+      cart.forEach(item => {
+        const p = findProduct(item.id);
+        if (!p) return;
+        subTwd += (mode === 'eu' ? p.euTwdAmount : p.twdAmount) * item.quantity;
+        subEur += p.euEurAmount * item.quantity;
+      });
+      const shipTwd = (mode === 'tw' && subTwd > 0 && subTwd < catalog.freeShippingThresholdTwd)
+        ? catalog.twShippingFeeTwd : 0;
+      return { subTwd, subEur, shipTwd, grandTwd: subTwd + shipTwd };
+    }
+
+    function fmtTwd(n) { return 'NT$' + Number(n || 0).toLocaleString('en-US'); }
+
+    function renderOrder() {
+      const lang = getLang();
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (COPY[lang][k]) el.textContent = COPY[lang][k];
+      });
+
+      document.getElementById('co-test-banner').hidden = catalog.mode !== 'test';
+      const emptyEl = document.getElementById('co-empty');
+      const mainEl = document.getElementById('co-main');
+      if (cart.length === 0) {
+        emptyEl.hidden = false;
+        mainEl.hidden = true;
+        return;
+      }
+      emptyEl.hidden = true;
+      mainEl.hidden = false;
+
+      document.querySelectorAll('.co-mode-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
+      });
+      document.getElementById('pickup-note').hidden = mode !== 'pickup';
+      document.getElementById('delivery-fields').hidden = mode === 'pickup';
+      const countryEl = document.getElementById('ship-country');
+      if (!countryEl.dataset.touched) {
+        countryEl.value = mode === 'eu' ? 'Netherlands' : 'Taiwan';
+      }
+
+      const totals = calcTotals();
+      const totalLabel = mode === 'eu'
+        ? (lang === 'zh' ? `合計：€${totals.subEur}（結帳 ${fmtTwd(totals.grandTwd)}）` : `Total: €${totals.subEur} (${fmtTwd(totals.grandTwd)})`)
+        : (lang === 'zh' ? `合計：${fmtTwd(totals.grandTwd)}` : `Total: ${fmtTwd(totals.grandTwd)}`);
+      document.getElementById('summary-total-heading').textContent = totalLabel;
+      document.getElementById('pay-total-meta').textContent = `${lang === 'zh' ? '實付：' : 'Charge: '}${fmtTwd(totals.grandTwd)}`;
+
+      const shipMeta = mode === 'pickup'
+        ? (lang === 'zh' ? '運費：NT$0（現場取貨）' : 'Shipping: Free (Pickup)')
+        : mode === 'eu'
+        ? (lang === 'zh' ? '國際運費：已含於 €36/€72 內' : 'Intl Shipping: Included')
+        : (totals.shipTwd ? `運費：${fmtTwd(totals.shipTwd)}` : (lang === 'zh' ? '運費：NT$0（滿額免運）' : 'Shipping: Free'));
+      document.getElementById('ship-fee-meta').textContent = shipMeta;
+      document.getElementById('summary-total-sub').textContent = shipMeta;
+
+      const itemsEl = document.getElementById('summary-items');
+      itemsEl.innerHTML = cart.map(item => {
+        const p = findProduct(item.id);
+        const name = p.name[lang] || p.name.en;
+        const priceStr = mode === 'eu'
+          ? `€${p.euEurAmount * item.quantity} (${fmtTwd(p.euTwdAmount * item.quantity)})`
+          : fmtTwd(p.twdAmount * item.quantity);
+        return `<div class="co-summary-row">
+          <div class="co-summary-left">
+            <img src="../../${p.image}" alt="">
+            <div>
+              <div style="font-weight:600;">${name}</div>
+              <div style="margin-top:.2rem;">
+                <span class="co-qty-inline">
+                  <button type="button" data-qdec="${p.id}">−</button>
+                  <span>${item.quantity}</span>
+                  <button type="button" data-qinc="${p.id}">+</button>
+                </span>
+              </div>
+            </div>
+          </div>
+          <strong>${priceStr}</strong>
+        </div>`;
+      }).join('');
+
+      itemsEl.querySelectorAll('[data-qdec]').forEach(b => b.addEventListener('click', () => {
+        const it = cart.find(c => c.id === b.dataset.qdec);
+        if (!it) return;
+        it.quantity -= 1;
+        if (it.quantity <= 0) cart = cart.filter(c => c.id !== b.dataset.qdec);
+        saveCart();
+        renderOrder();
+      }));
+      itemsEl.querySelectorAll('[data-qinc]').forEach(b => b.addEventListener('click', () => {
+        const it = cart.find(c => c.id === b.dataset.qinc);
+        if (!it) return;
+        it.quantity = Math.min(20, it.quantity + 1);
+        saveCart();
+        renderOrder();
+      }));
+
+      updateSubmitState();
+    }
+
+    function updateSubmitState() {
+      const btn = document.getElementById('submit-order-btn');
+      btn.disabled = isSubmitting || !canGetPrime || cart.length === 0;
+      btn.textContent = isSubmitting ? t('submitting') : t('submitBtn');
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('co-error');
+      box.textContent = msg;
+      box.hidden = !msg;
+    }
+
+    function collectCustomer() {
+      const same = document.getElementById('same-as-customer').checked;
+      const c = {
+        name: document.getElementById('cust-name').value.trim(),
+        email: document.getElementById('cust-email').value.trim(),
+        phone: document.getElementById('cust-phone').value.trim(),
+        recipientName: same ? document.getElementById('cust-name').value.trim() : document.getElementById('rec-name').value.trim(),
+        recipientPhone: same ? document.getElementById('cust-phone').value.trim() : document.getElementById('rec-phone').value.trim(),
+        country: document.getElementById('ship-country').value.trim(),
+        zipCode: document.getElementById('ship-zip').value.trim(),
+        address: document.getElementById('ship-address').value.trim()
+      };
+      try { localStorage.setItem(CUSTOMER_KEY, JSON.stringify(c)); } catch (e) {}
+      return c;
+    }
+
+    function validateCustomer(c) {
+      if (!c.name || !c.email || !c.phone) return false;
+      if (mode !== 'pickup' && (!c.country || !c.address)) return false;
+      return true;
+    }
+
+    async function executePayByPrime(prime) {
+      const customer = collectCustomer();
+      const note = document.getElementById('order-note').value.trim();
+      const totals = calcTotals();
+      try {
+        const res = await fetch(catalog.tappay.payApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prime,
+            items: cart.map(c => ({ id: c.id, quantity: c.quantity })),
+            region: mode,
+            customer,
+            note
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Payment failed');
+        if (data.paymentUrl) {
+          window.location.href = data.paymentUrl;
+          return;
+        }
+        window.location.href = `../checkout-success/?provider=tappay&order=${encodeURIComponent(data.orderNumber)}&tradeId=${encodeURIComponent(data.recTradeId || '')}&amount=${data.amount}&region=${mode}`;
+      } catch (err) {
+        // In sandbox test mode before Netlify is connected, still confirm real TapPay prime tokenization cleanly
+        if (catalog.mode === 'test' && (err.message === 'Failed to fetch' || /404|Network/i.test(err.message))) {
+          const demoOrder = 'REING-TEST-' + String(Date.now()).slice(-6);
+          window.location.href = `../checkout-success/?provider=tappay&order=${encodeURIComponent(demoOrder)}&primeOk=1&amount=${totals.grandTwd}&region=${mode}`;
+          return;
+        }
+        throw err;
+      }
+    }
+
+    function initTapPay() {
+      if (typeof TPDirect === 'undefined') {
+        showError('TapPay SDK 載入失敗，請重新整理頁面。');
+        return;
+      }
+      TPDirect.setupSDK(catalog.tappay.appId, catalog.tappay.appKey, catalog.tappay.serverType);
+
+      TPDirect.card.setup({
+        fields: {
+          number: { element: '#card-number', placeholder: '**** **** **** ****' },
+          expirationDate: { element: '#card-expiration-date', placeholder: 'MM / YY' },
+          ccv: { element: '#card-ccv', placeholder: 'CVC' }
+        },
+        styles: {
+          'input': { 'color': '#111111', 'font-size': '15px', 'font-family': 'Montserrat, sans-serif' },
+          'input.ccv': { 'font-size': '15px' },
+          ':focus': { 'color': '#111111' },
+          '.valid': { 'color': '#2e7d32' },
+          '.invalid': { 'color': '#c62828' }
+        },
+        isMaskCreditCardNumber: true,
+        maskCreditCardNumberRange: { beginIndex: 6, endIndex: 11 }
+      });
+
+      const onUpdateFn = TPDirect.card.onUpdate || TPDirect.card.onUpdated;
+      if (typeof onUpdateFn === 'function') {
+        onUpdateFn.call(TPDirect.card, update => {
+          canGetPrime = Boolean(update.canGetPrime);
+          const badge = document.getElementById('card-brand-badge');
+          badge.textContent = update.cardType && update.cardType !== 'unknown'
+            ? update.cardType.toUpperCase()
+            : (canGetPrime ? 'VALID' : 'READY');
+
+          const setFieldState = (id, status) => {
+            const el = document.getElementById(id);
+            el.classList.toggle('is-valid', status === 0);
+            el.classList.toggle('is-invalid', status === 2);
+          };
+          if (update.status) {
+            setFieldState('card-number', update.status.number);
+            setFieldState('card-expiration-date', update.status.expiry);
+            setFieldState('card-ccv', update.status.ccv);
+          }
+          updateSubmitState();
+        });
+      }
+
+      // Optional native Apple Pay when verified Apple Developer Merchant ID is configured
+      if (catalog.tappay.applePayMerchantId && TPDirect.paymentRequestApi?.checkAvailability?.()) {
+        TPDirect.paymentRequestApi.setupApplePay({
+          merchantIdentifier: catalog.tappay.applePayMerchantId,
+          countryCode: 'TW'
+        });
+        const apBtn = document.getElementById('apple-pay-btn');
+        apBtn.classList.add('is-visible');
+        apBtn.addEventListener('click', () => {
+          const customer = collectCustomer();
+          if (!validateCustomer(customer)) { showError(t('errFields')); return; }
+          const totals = calcTotals();
+          TPDirect.paymentRequestApi.getPrime({
+            supportedNetworks: ['VISA', 'MASTERCARD', 'JCB'],
+            supportedMethods: ['apple_pay'],
+            displayItems: cart.map(c => {
+              const p = findProduct(c.id);
+              return { label: p.name.zh + ' x ' + c.quantity, amount: { currency: 'TWD', value: String((mode === 'eu' ? p.euTwdAmount : p.twdAmount) * c.quantity) } };
+            }),
+            total: { label: 're-ing RE:TWIST', amount: { currency: 'TWD', value: String(totals.grandTwd) } }
+          }, async (err, result) => {
+            if (err || !result || result.status !== 0) {
+              showError((result && result.msg) || 'Apple Pay cancelled.');
+              return;
+            }
+            isSubmitting = true; updateSubmitState();
+            try { await executePayByPrime(result.prime); }
+            catch (e) { showError(e.message); isSubmitting = false; updateSubmitState(); }
+          });
+        });
+      }
+    }
+
+    function switchLanguage(lang) {
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang;
+      localStorage.setItem('language', lang);
+      renderOrder();
+      window.bootstrap?.Dropdown.getInstance(document.getElementById('langDropdown'))?.hide();
+      return false;
+    }
+
+    // Restore saved customer info
+    try {
+      const saved = JSON.parse(localStorage.getItem(CUSTOMER_KEY) || '{}');
+      if (saved.name) document.getElementById('cust-name').value = saved.name;
+      if (saved.email) document.getElementById('cust-email').value = saved.email;
+      if (saved.phone) document.getElementById('cust-phone').value = saved.phone;
+      if (saved.country) { document.getElementById('ship-country').value = saved.country; document.getElementById('ship-country').dataset.touched = '1'; }
+      if (saved.zipCode) document.getElementById('ship-zip').value = saved.zipCode;
+      if (saved.address) document.getElementById('ship-address').value = saved.address;
+    } catch (e) {}
+
+    document.getElementById('ship-country').addEventListener('input', e => { e.target.dataset.touched = '1'; });
+    document.getElementById('same-as-customer').addEventListener('change', e => {
+      document.getElementById('recipient-extra').hidden = e.target.checked;
+    });
+    document.querySelectorAll('.co-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mode = btn.dataset.mode;
+        try { localStorage.setItem(REGION_KEY, mode === 'eu' ? 'eu' : 'tw'); } catch (e) {}
+        renderOrder();
+      });
+    });
+
+    document.getElementById('submit-order-btn').addEventListener('click', () => {
+      showError('');
+      if (!document.getElementById('agree-terms').checked) {
+        showError(t('errTerms'));
+        return;
+      }
+      const customer = collectCustomer();
+      if (!validateCustomer(customer)) {
+        showError(t('errFields'));
+        return;
+      }
+      const tappayStatus = TPDirect.card.getTappayFieldsStatus();
+      if (!tappayStatus.canGetPrime) {
+        showError(t('errCard'));
+        return;
+      }
+      isSubmitting = true;
+      updateSubmitState();
+
+      TPDirect.card.getPrime(async result => {
+        if (result.status !== 0) {
+          showError(result.msg || t('errCard'));
+          isSubmitting = false;
+          updateSubmitState();
+          return;
+        }
+        const prime = (result.card && result.card.prime) || result.prime;
+        try {
+          await executePayByPrime(prime);
+        } catch (err) {
+          showError(err.message || 'Payment failed');
+          isSubmitting = false;
+          updateSubmitState();
+        }
+      });
+    });
+
+    switchLanguage(localStorage.getItem('language') || 'zh');
+    initTapPay();
+  </script>
+</body>
+</html>

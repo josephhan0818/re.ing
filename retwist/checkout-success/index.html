@@ -146,7 +146,7 @@
       const t = copy[code];
       const box = document.getElementById('order-summary');
       const rows = [
-        `<div class="order-row"><span>${t.gateway}</span><span>ECPay 綠界科技</span></div>`
+        `<div class="order-row"><span>${t.gateway}</span><span>${info.gatewayLabel || 'TapPay'}</span></div>`
       ];
       if (info.tradeNo) {
         rows.push(`<div class="order-row"><span>${t.tradeNo}</span><span>${info.tradeNo}</span></div>`);
@@ -187,8 +187,14 @@
     const qp = new URLSearchParams(window.location.search);
     const provider = qp.get('provider');
     const sessionId = qp.get('session_id');
-    if (provider === 'ecpay') {
-      window._ecpayData = { tradeNo: qp.get('tradeNo') || '', amount: qp.get('amount') || '' };
+    if (provider === 'tappay') {
+      const orderNo = qp.get('order') || '';
+      const tradeId = qp.get('tradeId') || (qp.get('primeOk') === '1' ? 'Sandbox Prime Token Verified ✓' : '');
+      const amount = qp.get('amount') || '';
+      window._ecpayData = { tradeNo: orderNo + (tradeId ? ` (${tradeId})` : ''), amount, gatewayLabel: 'TapPay 站內安全刷卡' };
+      renderEcpaySummary(window._ecpayData);
+    } else if (provider === 'ecpay') {
+      window._ecpayData = { tradeNo: qp.get('tradeNo') || '', amount: qp.get('amount') || '', gatewayLabel: 'ECPay 綠界科技' };
       renderEcpaySummary(window._ecpayData);
     } else if (sessionId && window.RETWIST_SHOP_CATALOG?.checkoutApiUrl) {
       fetch(`${window.RETWIST_SHOP_CATALOG.checkoutApiUrl}?session_id=${encodeURIComponent(sessionId)}`)

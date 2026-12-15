@@ -9,11 +9,20 @@
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   return {
     mode: 'test',
-    gateway: 'ecpay',
+    gateway: 'tappay',
     currency: 'twd',
     eurToTwdRate: 35,
     freeShippingThresholdTwd: 1800,
     twShippingFeeTwd: 80,
+    tappay: {
+      // Official TapPay public sandbox App ID / App Key (replace with your production App ID / App Key when live)
+      appId: 11327,
+      appKey: 'app_whdEWBH8e8Lzy4N6BysVRRMILYORF6UxXbiOFsICkz0J9j1C0JUlCHv1tVJC',
+      serverType: 'sandbox',
+      // Fill with your verified Apple Developer Merchant ID (e.g. 'merchant.com.reing365') to enable native Apple Pay button
+      applePayMerchantId: '',
+      payApiUrl: 'https://reing-checkout.netlify.app/.netlify/functions/tappay-pay'
+    },
     ecpayApiUrl: 'https://reing-checkout.netlify.app/.netlify/functions/create-ecpay-order',
     products: [
       {
