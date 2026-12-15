@@ -9,25 +9,20 @@
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   return {
     mode: 'test',
-    currency: 'eur',
-    freeShippingThresholdCents: 5400,
+    gateway: 'ecpay',
+    currency: 'twd',
+    eurToTwdRate: 35,
     freeShippingThresholdTwd: 1800,
     twShippingFeeTwd: 80,
-    checkoutApiUrl: 'https://reing-checkout.netlify.app/.netlify/functions/create-checkout-session',
     ecpayApiUrl: 'https://reing-checkout.netlify.app/.netlify/functions/create-ecpay-order',
-    shippingCountries: [
-      'NL', 'BE', 'DE', 'FR', 'ES', 'IT', 'AT', 'LU', 'PT', 'IE',
-      'DK', 'SE', 'FI', 'PL', 'CZ', 'GB', 'CH', 'NO',
-      'TW', 'JP', 'SG', 'HK', 'KR', 'US', 'CA', 'AU', 'NZ'
-    ],
     products: [
       {
         id: 'retwist-2026-6pack',
         series: 'designer_2026',
-        unitAmount: 2700,
+        packSize: 6,
         twdAmount: 900,
-        priceId: 'price_1Umnqd4kXhFnvlZy7R38NmBu',
-        paymentLink: 'https://buy.stripe.com/test_cNieV6gtwbpPebpbPf5AQ06',
+        euEurAmount: 36,
+        euTwdAmount: 1260,
         image: 'assets/retwist-cover/poster-2026.jpg',
         badge: { zh: '2026 亞歐系列 · 6 入組', en: '2026 ASIA × EUROPE · 6-PACK', ja: '2026 アジア×欧州 · 6個入', nl: '2026 AZIË × EUROPA · 6-PACK' },
         name: {
@@ -46,10 +41,10 @@
       {
         id: 'retwist-2026-12pack',
         series: 'designer_2026',
-        unitAmount: 5400,
+        packSize: 12,
         twdAmount: 1800,
-        priceId: 'price_1Umnqe4kXhFnvlZyXDfbpenP',
-        paymentLink: 'https://buy.stripe.com/test_7sYbIUcdg51r3wL8D35AQ07',
+        euEurAmount: 72,
+        euTwdAmount: 2520,
         image: 'assets/retwist-cover/poster-2026.jpg',
         badge: { zh: '2026 亞歐系列 · 12 入全套', en: '2026 ASIA × EUROPE · 12-PACK SET', ja: '2026 アジア×欧州 · 12個全種', nl: '2026 AZIË × EUROPA · 12-PACK SET' },
         name: {
@@ -68,10 +63,10 @@
       {
         id: 'retwist-2025-6pack',
         series: 'designers_2025',
-        unitAmount: 2700,
+        packSize: 6,
         twdAmount: 900,
-        priceId: 'price_1Umnqf4kXhFnvlZy5SUtnBac',
-        paymentLink: 'https://buy.stripe.com/test_aFa7sE5OS1Pf8R506x5AQ08',
+        euEurAmount: 36,
+        euTwdAmount: 1260,
         image: 'assets/retwist-cover/poster-2025.png',
         badge: { zh: '2025 台日系列 · 6 入組', en: '2025 TAIWAN × JAPAN · 6-PACK', ja: '2025 台日コラボ · 6個入', nl: '2025 TAIWAN × JAPAN · 6-PACK' },
         name: {
@@ -90,10 +85,10 @@
       {
         id: 'retwist-2025-12pack',
         series: 'designers_2025',
-        unitAmount: 5400,
+        packSize: 12,
         twdAmount: 1800,
-        priceId: 'price_1Umnqh4kXhFnvlZy3H43Oj4b',
-        paymentLink: 'https://buy.stripe.com/test_9B628k6SWdxX8R5cTj5AQ09',
+        euEurAmount: 72,
+        euTwdAmount: 2520,
         image: 'assets/retwist-cover/poster-2025.png',
         badge: { zh: '2025 台日系列 · 12 入盒裝', en: '2025 TAIWAN × JAPAN · 12-PACK BOX', ja: '2025 台日コラボ · 12個入', nl: '2025 TAIWAN × JAPAN · 12-PACK BOX' },
         name: {
@@ -112,10 +107,10 @@
       {
         id: 'retwist-luckybang-6pack',
         series: 'lucky_bang',
-        unitAmount: 2700,
+        packSize: 6,
         twdAmount: 900,
-        priceId: 'price_1Umnqi4kXhFnvlZya74GYWWI',
-        paymentLink: 'https://buy.stripe.com/test_4gMcMY1yCctTgjx9H75AQ0a',
+        euEurAmount: 36,
+        euTwdAmount: 1260,
         image: 'assets/images/banner_luckybang_1.jpg',
         badge: { zh: 'LUCKY BANG · 6 入組', en: 'LUCKY BANG · 6-PACK', ja: 'LUCKY BANG · 6個入', nl: 'LUCKY BANG · 6-PACK' },
         name: {
@@ -134,10 +129,10 @@
       {
         id: 'retwist-luckybang-12pack',
         series: 'lucky_bang',
-        unitAmount: 5400,
+        packSize: 12,
         twdAmount: 1800,
-        priceId: 'price_1Umnqj4kXhFnvlZy12P3XQ0N',
-        paymentLink: 'https://buy.stripe.com/test_bJe7sEcdgeC16IX3iJ5AQ0b',
+        euEurAmount: 72,
+        euTwdAmount: 2520,
         image: 'assets/images/banner_luckybang_1.jpg',
         badge: { zh: 'LUCKY BANG · 12 入盒裝', en: 'LUCKY BANG · 12-PACK BOX', ja: 'LUCKY BANG · 12個入', nl: 'LUCKY BANG · 12-PACK BOX' },
         name: {

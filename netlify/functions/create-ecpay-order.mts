@@ -8,7 +8,7 @@ const ALLOWED_ORIGINS = new Set([
   "https://reing-checkout.netlify.app",
 ]);
 
-// ECPay official public AIO stage credentials (sandbox only, never used in production)
+// ECPay official public AIO stage credentials (sandbox only, never used when ECPAY_ENV=production)
 const STAGE_DEFAULTS = {
   merchantId: "3002607",
   hashKey: "pwFHCqoQZGmho4w6",
@@ -82,6 +82,13 @@ function taiwanDateString(date = new Date()): string {
   return `${tw.getUTCFullYear()}/${pad(tw.getUTCMonth() + 1)}/${pad(tw.getUTCDate())} ${pad(tw.getUTCHours())}:${pad(tw.getUTCMinutes())}:${pad(tw.getUTCSeconds())}`;
 }
 
+function cleanField(val: unknown, maxLen: number): string {
+  return String(val ?? "")
+    .replace(/[\r\n#]+/g, " ")
+    .trim()
+    .slice(0, maxLen);
+}
+
 export default async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders(req) });
@@ -90,7 +97,11 @@ export default async (req: Request) => {
     return json({ error: "Method not allowed" }, 405, req);
   }
 
-  let payload: { items?: Array<{ id?: string; quantity?: number }>; lang?: string };
+  let payload: {
+    items?: Array<{ id?: string; quantity?: number }>;
+    region?: string;
+    customer?: { name?: string; email?: string; phone?: string; country?: string; address?: string };
+  };
   try {
     payload = await req.json();
   } catch {
@@ -101,6 +112,9 @@ export default async (req: Request) => {
   if (rawItems.length === 0 || rawItems.length > 20) {
     return json({ error: "Cart must contain between 1 and 20 items." }, 400, req);
   }
+
+  const region =
+    payload.region === "eu" || payload.region === "pickup" ? payload.region : "tw";
 
   const byId = new Map(catalog.products.map((p) => [p.id, p]));
   const merged = new Map<string, number>();
@@ -126,24 +140,35 @@ export default async (req: Request) => {
   }
 
   let subtotalTwd = 0;
+  let totalEur = 0;
   const itemNames: string[] = [];
   for (const [id, qty] of merged.entries()) {
     const p = byId.get(id)!;
-    subtotalTwd += p.twdAmount * qty;
-    // Strip '#' so ECPay ItemName delimiter is never broken
+    const unitTwd = region === "eu" ? p.euTwdAmount : p.twdAmount;
+    subtotalTwd += unitTwd * qty;
+    totalEur += p.euEurAmount * qty;
     const cleanName = (p.name.zh || p.name.en).replace(/#/g, "");
-    itemNames.push(`${cleanName} x ${qty}`);
+    const suffix = region === "eu" ? ` (歐洲含運 €${p.euEurAmount})` : region === "pickup" ? " (展場現場取貨)" : "";
+    itemNames.push(`${cleanName}${suffix} x ${qty}`);
   }
 
   const shippingFee =
-    subtotalTwd >= catalog.freeShippingThresholdTwd ? 0 : catalog.twShippingFeeTwd;
+    region === "tw" && subtotalTwd < catalog.freeShippingThresholdTwd
+      ? catalog.twShippingFeeTwd
+      : 0;
   if (shippingFee > 0) {
-    itemNames.push(`台灣運費 x 1`);
+    itemNames.push("台灣運費 x 1");
   }
   const totalAmount = subtotalTwd + shippingFee;
 
   const tradeNo = `REING${Date.now().toString().slice(-11)}${Math.floor(Math.random() * 900 + 100)}`;
   const notifyBase = "https://reing-checkout.netlify.app/.netlify/functions/ecpay-notify";
+
+  const cust = payload.customer || {};
+  const addrFull = cleanField(
+    [cust.country, cust.address].filter(Boolean).join(" "),
+    100
+  );
 
   const fields: Record<string, string> = {
     MerchantID: merchantId,
@@ -151,15 +176,30 @@ export default async (req: Request) => {
     MerchantTradeDate: taiwanDateString(),
     PaymentType: "aio",
     TotalAmount: String(totalAmount),
-    TradeDesc: "RETWIST Online Store",
+    TradeDesc:
+      region === "eu"
+        ? `RETWIST Intl Order EUR${totalEur}`
+        : region === "pickup"
+        ? "RETWIST Exhibition Pickup"
+        : "RETWIST Taiwan Order",
     ItemName: itemNames.join("#").slice(0, 400),
     ReturnURL: notifyBase,
     OrderResultURL: `${notifyBase}?mode=return`,
-    ClientBackURL: `https://www.reing365.com/retwist/checkout-success/?provider=ecpay&tradeNo=${encodeURIComponent(tradeNo)}&amount=${totalAmount}`,
+    ClientBackURL: `https://www.reing365.com/retwist/checkout-success/?provider=ecpay&tradeNo=${encodeURIComponent(tradeNo)}&amount=${totalAmount}&region=${region}`,
     ChoosePayment: "ALL",
     EncryptType: "1",
     NeedExtraPaidInfo: "Y",
   };
+
+  const cf1 = cleanField(`${region.toUpperCase()}|${cust.name || ""}|${cust.phone || ""}`, 50);
+  const cf2 = cleanField(cust.email || "", 50);
+  const cf3 = addrFull.slice(0, 50);
+  const cf4 = addrFull.slice(50, 100);
+  if (cf1) fields.CustomField1 = cf1;
+  if (cf2) fields.CustomField2 = cf2;
+  if (cf3) fields.CustomField3 = cf3;
+  if (cf4) fields.CustomField4 = cf4;
+
   fields.CheckMacValue = generateCheckMacValue(fields, hashKey, hashIV);
 
   return json(
@@ -169,6 +209,7 @@ export default async (req: Request) => {
       tradeNo,
       totalAmount,
       shippingFee,
+      region,
       env: isProd ? "production" : "stage",
     },
     200,

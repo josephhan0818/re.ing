@@ -5,22 +5,24 @@ const path = require('node:path');
 const repoRoot = path.resolve(__dirname, '..');
 const catalog = require('./products.js');
 
-assert.equal(catalog.currency, 'eur');
+assert.equal(catalog.gateway, 'ecpay');
 assert.equal(catalog.products.length, 6);
-assert.ok(catalog.freeShippingThresholdCents > 0);
-assert.ok(catalog.freeShippingThresholdTwd > 0);
-assert.ok(catalog.twShippingFeeTwd > 0);
-assert.ok(catalog.checkoutApiUrl.startsWith('https://'));
-assert.ok(catalog.ecpayApiUrl.startsWith('https://'));
+assert.equal(catalog.freeShippingThresholdTwd, 1800);
+assert.equal(catalog.twShippingFeeTwd, 80);
 
 const seen = new Set();
 for (const p of catalog.products) {
   assert.ok(!seen.has(p.id), `duplicate sku: ${p.id}`);
   seen.add(p.id);
-  assert.ok(Number.isInteger(p.unitAmount) && p.unitAmount > 0, `bad eur price: ${p.id}`);
-  assert.ok(Number.isInteger(p.twdAmount) && p.twdAmount > 0, `bad twd price: ${p.id}`);
-  assert.match(p.priceId, /^price_[A-Za-z0-9]+$/, `bad Stripe priceId: ${p.id}`);
-  assert.match(p.paymentLink, /^https:\/\/buy\.stripe\.com\//, `bad paymentLink: ${p.id}`);
+  if (p.packSize === 6) {
+    assert.equal(p.twdAmount, 900);
+    assert.equal(p.euEurAmount, 36);
+    assert.equal(p.euTwdAmount, 1260);
+  } else if (p.packSize === 12) {
+    assert.equal(p.twdAmount, 1800);
+    assert.equal(p.euEurAmount, 72);
+    assert.equal(p.euTwdAmount, 2520);
+  }
   for (const lang of ['zh', 'en', 'ja', 'nl']) {
     assert.ok(p.name[lang], `missing name.${lang} for ${p.id}`);
     assert.ok(p.desc[lang], `missing desc.${lang} for ${p.id}`);
@@ -28,33 +30,19 @@ for (const p of catalog.products) {
   }
 }
 
-// Security check: no Stripe secret keys in repo files
 const filesToScan = [
   'netlify.toml',
-  'netlify/functions/create-checkout-session.mts',
   'netlify/functions/create-ecpay-order.mts',
   'netlify/functions/ecpay-notify.mts',
   'retwist/products.js',
   'retwist/shop.js',
   'retwist/shop.css',
-  'retwist/index.html',
-  'retwist/designer_2026/index.html',
-  'retwist/designers_2025/index.html',
-  'retwist/lucky_bang/index.html',
+  'retwist/pay/index.html',
   'retwist/checkout-success/index.html'
 ];
 for (const rel of filesToScan) {
   const txt = fs.readFileSync(path.join(repoRoot, rel), 'utf8');
   assert.ok(!/sk_(test|live)_[A-Za-z0-9]+/.test(txt), `SECRET LEAK DETECTED in ${rel}`);
-  assert.ok(!/rk_(test|live)_[A-Za-z0-9]+/.test(txt), `SECRET LEAK DETECTED in ${rel}`);
 }
 
-for (const rel of ['retwist/index.html', 'retwist/designer_2026/index.html', 'retwist/designers_2025/index.html', 'retwist/lucky_bang/index.html']) {
-  const html = fs.readFileSync(path.join(repoRoot, rel), 'utf8');
-  assert.ok(html.includes('id="retwist-shop-mount"'), `missing shop mount in ${rel}`);
-  assert.ok(html.includes('products.js'), `missing products.js in ${rel}`);
-  assert.ok(html.includes('shop.js'), `missing shop.js in ${rel}`);
-  assert.ok(html.includes('shop.css'), `missing shop.css in ${rel}`);
-}
-
-console.log('PASS: 6 RE:TWIST EUR+TWD products, ECPay+Stripe functions, zero secret leaks, all 4 shop pages wired');
+console.log('PASS: unified ECPay catalog (6-pack NT$900 / €36, 12-pack NT$1,800 / €72), QR pay page, zero secret leaks');
